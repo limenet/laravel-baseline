@@ -333,7 +333,7 @@ class.
 
 ### Infrastructure & Dependencies
 - **`usesPredis()`** - Validates Predis Redis client is installed
-- **`isLaravelVersionMaintained()`** - Validates Laravel 11+ is used
+- **`isLaravelVersionMaintained()`** - Validates Laravel 12+ is used
 - 🔧 **`doesNotUseSail()`** - Validates Sail is NOT used *(partial: deletes docker-compose.yml; run `composer remove laravel/sail` manually)*
 - 🔧 **`doesNotUsePhpCsFixer()`** - Validates PHP CS Fixer is NOT used directly — Pint is the formatter *(removes the `friendsofphp/php-cs-fixer` composer.json entry, `php-cs-fixer` ci-lint entries and `.php-cs-fixer.cache`; removes `.php-cs-fixer.php` / `.php-cs-fixer.dist.php` only once a `pint.json` exists, so hand-tuned rules are never lost; run `composer update` afterward)*
 - 🔧 **`doesNotUsePhpInsights()`** - Validates PHP Insights is NOT used *(removes the `nunomaduro/phpinsights` composer.json entry, leftover ci-lint script entries, and config/insights.php; run `composer update` afterward to sync composer.lock)*

@@ -1,8 +1,8 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^Strict comparison using \=\=\= between 803 and 803 will always evaluate to true\.$#'
-			identifier: identical.alwaysTrue
+			message: '#^Comparison operation "\>\=" between int\<803, 804\> and 803 is always true\.$#'
+			identifier: greaterOrEqual.alwaysTrue
 			count: 1
 			path: src/Health/PhpVersionCheck.php
 
