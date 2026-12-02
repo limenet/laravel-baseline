@@ -101,7 +101,8 @@ YML;
 
     $result = $this->artisan('limenet:laravel-baseline:check');
 
-    $result->expectsOutputToContain('bumps Composer (excluded)');
+    $result->expectsOutputToContain('bumps Composer (excluded)')
+        ->assertExitCode(Command::FAILURE);
 })->group('command');
 
 it('command displays check names with verbose output', function (): void {
