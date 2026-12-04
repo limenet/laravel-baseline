@@ -3,6 +3,13 @@
 All notable changes to `laravel-baseline` will be documented in this file.
 
 
+## [2.26.0](https://github.com/limenet/laravel-baseline/compare/v2.25.0...v2.26.0) (2026-12-04)
+
+### Features
+
+* **php:** raise supported Laravel and PHP versions in health checks ([84055ec](https://github.com/limenet/laravel-baseline/commit/84055ec7ccb8b6c5358233c50787fb6889d76a8c))
+* **policy:** add viteWatchIgnoresGeneratedDirectories check ([692eb0c](https://github.com/limenet/laravel-baseline/commit/692eb0c55b4408aa055cbe0fa369da43d04ad8f1))
+
 ## [2.25.0](https://github.com/limenet/laravel-baseline/compare/v2.24.0...v2.25.0) (2026-11-27)
 
 ### Features
