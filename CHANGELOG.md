@@ -3,6 +3,12 @@
 All notable changes to `laravel-baseline` will be documented in this file.
 
 
+## [2.27.1](https://github.com/limenet/laravel-baseline/compare/v2.27.0...v2.27.1) (2026-12-15)
+
+### Bug Fixes
+
+* require server SBOMs only for deploy templates of included app deploy files ([3960a68](https://github.com/limenet/laravel-baseline/commit/3960a68165bf86ea28aeaecb33cd3f835326d864))
+
 ## [2.27.0](https://github.com/limenet/laravel-baseline/compare/v2.26.0...v2.27.0) (2026-12-15)
 
 ### Features
