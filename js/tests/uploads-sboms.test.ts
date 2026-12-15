@@ -62,7 +62,11 @@ it('leaves an unparseable pipeline untouched', () => {
 })
 
 it('names a server job after the deploy job when its template sets no environment', () => {
-    const project = scratch(`${COMPLETE}
+    const withHost = COMPLETE.replace(
+        'PHP_VERSION: "8.5"\n',
+        'PHP_VERSION: "8.5"\n  DEPLOY_HOST: "49.13.140.240"\n',
+    )
+    const project = scratch(`${withHost}
 deploy_Live:
   extends:
     - .deploy_sage_tagged

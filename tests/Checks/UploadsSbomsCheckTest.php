@@ -140,6 +140,16 @@ it('uploadsSboms requires no server job without an SSH deploy job', function ():
     expect(makeCheck(UploadsSbomsCheck::class, sbomProject($ci))->check())->toBe(CheckResult::PASS);
 });
 
+it('uploadsSboms requires no server job for a deploy job without a DEPLOY_HOST', function (): void {
+    // linusmetzler-me: the deploy job keeps .deploy_tagged's rules and
+    // environment but replaces its script with a Netlify deploy.
+    $ci = sbomInclude()."deploy:\n  extends:\n    - .deploy_tagged\n  script:\n    - npx netlify deploy --prod\n".sbomAppJobs();
+    $project = sbomProject($ci);
+
+    expect(makeCheck(UploadsSbomsCheck::class, $project)->fix())->toBe(CheckResult::PASS)
+        ->and(file_get_contents($project->path('.gitlab-ci.yml')))->toBe($ci);
+});
+
 it('uploadsSboms requires a server job per environment even on a shared host', function (): void {
     // foodstock: both environments use the global DEPLOY_HOST, and differ only
     // in their environment-scoped CI/CD variables.
@@ -243,7 +253,7 @@ it('uploadsSboms fails when the server name is invalid', function (): void {
 });
 
 it('uploadsSboms matches a deploy job without an environment by host', function (): void {
-    $ci = sbomInclude()."deploy:\n  extends:\n    - .deploy_sage_tagged\n".sbomAppJobs()."\nsbom:server:\n  extends:\n    - .sbom_server\n  variables:\n    SBOM_SERVER_NAME: production\n";
+    $ci = sbomInclude()."variables:\n  DEPLOY_HOST: \"49.13.140.240\"\n\ndeploy:\n  extends:\n    - .deploy_sage_tagged\n".sbomAppJobs()."\nsbom:server:\n  extends:\n    - .sbom_server\n  variables:\n    SBOM_SERVER_NAME: production\n";
 
     expect(makeCheck(UploadsSbomsCheck::class, sbomProject($ci, profile: Profile::WordPress))->check())->toBe(CheckResult::PASS);
 });

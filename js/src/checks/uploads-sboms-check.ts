@@ -28,7 +28,8 @@ const SERVER_NAME_PATTERN = /^[a-z0-9-]+$/
  * CycloneDX SBOMs uploaded to Dependency-Track through the shared
  * laravel/sbom.yml template, identical to the PHP runner's check: its include,
  * its stage, one job per dependency manifest, and one server job per
- * environment an SSH deploy job deploys to.
+ * environment an SSH deploy job deploys to. A deploy job counts as an SSH
+ * deploy only when the file gives it a DEPLOY_HOST.
  *
  * Degrades for a JS project on its own: without composer.json there is no
  * sbom:php job to require, and the node deploy templates are not SSH deploys,
@@ -291,7 +292,8 @@ export class UploadsSbomsCheck extends FixableCheck {
 
     /**
      * One target per environment the SSH deploy jobs deploy to, or per host for
-     * a deploy job without an environment.
+     * a deploy job without an environment. A deploy job without a DEPLOY_HOST
+     * deploys elsewhere and is no target.
      */
     private deployTargets(data: Job): DeployTarget[] {
         const deployTemplates = policy().strings('sbom.server.deployTemplates')
@@ -302,8 +304,9 @@ export class UploadsSbomsCheck extends FixableCheck {
 
         for (const [name, job] of Object.entries(jobs(data))) {
             const templates = extendsOf(job).filter((template) => deployTemplates.includes(template))
+            const host = effectiveVariable(job, globals, 'DEPLOY_HOST')
 
-            if (templates.length === 0) {
+            if (templates.length === 0 || host === null) {
                 continue
             }
 
@@ -323,10 +326,7 @@ export class UploadsSbomsCheck extends FixableCheck {
                 }
             }
 
-            const key =
-                environment !== null
-                    ? `environment:${environment}`
-                    : `host:${effectiveVariable(job, globals, 'DEPLOY_HOST') ?? ''}`
+            const key = environment !== null ? `environment:${environment}` : `host:${host}`
 
             if (!targets.has(key)) {
                 targets.set(key, { job: name, environment, variables: own })

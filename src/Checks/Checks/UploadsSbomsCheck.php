@@ -16,6 +16,11 @@ use Symfony\Component\Yaml\Yaml;
  * manifest the project has, and one server job per environment a deploy job
  * deploys to over SSH.
  *
+ * A deploy job counts as an SSH deploy only when the file gives it a
+ * DEPLOY_HOST: one that extends a deploy template for its rules but replaces
+ * the script (a static site pushed to Netlify), or one from a node template
+ * of the same name, has no server to describe.
+ *
  * Server jobs are matched by environment rather than host: two environments
  * may share the DEPLOY_HOST written in the file and differ only in their
  * environment-scoped CI/CD variables, which also hold SSH_KNOWN_HOSTS — so a
@@ -307,7 +312,8 @@ class UploadsSbomsCheck extends AbstractCiJobCheck implements FixableInterface
 
     /**
      * One target per environment the SSH deploy jobs deploy to, or per host for
-     * a deploy job without an environment.
+     * a deploy job without an environment. A deploy job without a DEPLOY_HOST
+     * deploys elsewhere and is no target.
      *
      * @param  array<string,mixed>  $data
      * @return list<array{job: string, environment: ?string, variables: array<string,string>}>
@@ -322,8 +328,9 @@ class UploadsSbomsCheck extends AbstractCiJobCheck implements FixableInterface
 
         foreach ($this->jobs($data) as $name => $job) {
             $templates = array_values(array_intersect($this->extendsOf($job), $deployTemplates));
+            $host = $this->effectiveVariable($job, $globals, 'DEPLOY_HOST');
 
-            if ($templates === []) {
+            if ($templates === [] || $host === null) {
                 continue;
             }
 
@@ -345,7 +352,7 @@ class UploadsSbomsCheck extends AbstractCiJobCheck implements FixableInterface
 
             $key = $environment !== null
                 ? "environment:{$environment}"
-                : 'host:'.($this->effectiveVariable($job, $globals, 'DEPLOY_HOST') ?? '');
+                : "host:{$host}";
 
             $targets[$key] ??= ['job' => $name, 'environment' => $environment, 'variables' => $own];
         }
