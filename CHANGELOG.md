@@ -3,6 +3,16 @@
 All notable changes to `laravel-baseline` will be documented in this file.
 
 
+## [2.27.0](https://github.com/limenet/laravel-baseline/compare/v2.26.0...v2.27.0) (2026-12-15)
+
+### Features
+
+* **php:** add doesNotHaveObsoleteComposerConflicts and reviewsComposerConflicts checks ([487f4fc](https://github.com/limenet/laravel-baseline/commit/487f4fca4b4e36c8f9e8c5a2f1b30dcfa35865b6))
+
+### Bug Fixes
+
+* require server SBOMs only for deploy jobs with a DEPLOY_HOST ([46cbfc2](https://github.com/limenet/laravel-baseline/commit/46cbfc2b7e343e40a539635d2adad542ca04ce62))
+
 ## [2.26.0](https://github.com/limenet/laravel-baseline/compare/v2.25.0...v2.26.0) (2026-12-04)
 
 ### Features
