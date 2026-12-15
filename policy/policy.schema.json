@@ -459,9 +459,9 @@
                             "description": "Variables a deploy job may set itself that its server job must repeat with the same value."
                         },
                         "deployTemplates": {
-                            "type": "array",
-                            "items": { "type": "string" },
-                            "description": "The templates that deploy over SSH to a server; a job extending one is a deploy job."
+                            "type": "object",
+                            "additionalProperties": { "type": "array", "items": { "type": "string" } },
+                            "description": "The templates that deploy an app over SSH to a server, keyed by the file of the include project that defines them; a job extending one is a deploy job only while the pipeline includes that file. Other files define templates of the same names (hugo/deploy.yml rsyncs a static site, node/deploy_*.yml deploy to Pages, Netlify or Cloudflare) whose targets need no server SBOM."
                         },
                         "deployTemplateEnvironments": {
                             "type": "object",

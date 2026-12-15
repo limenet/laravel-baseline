@@ -1,0 +1,29 @@
+include:
+  - project: "limenet/ci-cd-templates"
+    ref: master
+    file: "hugo/deploy.yml"
+  - project: "limenet/ci-cd-templates"
+    ref: master
+    file: "laravel/sbom.yml"
+
+stages:
+  - build
+  - deploy
+  - sbom
+
+variables:
+  PHP_VERSION: "8.5"
+  DEPLOY_USER: "senti"
+  DEPLOY_HOST: "feldenkrais-senti.ch"
+
+deploy:
+  extends:
+    - .deploy_default_branch
+
+sbom:php:
+  extends:
+    - .sbom_php
+
+sbom:npm:
+  extends:
+    - .sbom_npm

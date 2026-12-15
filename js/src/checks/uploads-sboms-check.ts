@@ -29,11 +29,12 @@ const SERVER_NAME_PATTERN = /^[a-z0-9-]+$/
  * laravel/sbom.yml template, identical to the PHP runner's check: its include,
  * its stage, one job per dependency manifest, and one server job per
  * environment an SSH deploy job deploys to. A deploy job counts as an SSH
- * deploy only when the file gives it a DEPLOY_HOST.
+ * deploy only when it extends a template from an app deploy file the pipeline
+ * includes and the file gives it a DEPLOY_HOST.
  *
  * Degrades for a JS project on its own: without composer.json there is no
- * sbom:php job to require, and the node deploy templates are not SSH deploys,
- * so no server job either. What it adds is the image variable — the template
+ * sbom:php job to require, and the node and hugo deploy templates are no app
+ * deploys, so no server job either. What it adds is the image variable — the template
  * runs on laravel/$PHP_VERSION, which a PHP project declares anyway and a JS
  * project otherwise would not.
  */
@@ -98,18 +99,9 @@ export class UploadsSbomsCheck extends FixableCheck {
         const project = policy().string('sbom.include.project')
         const templateFile = policy().string('sbom.include.file')
         const include = data.include
-        const entries = Array.isArray(include) ? include : [include]
 
-        for (const entry of entries) {
-            if (!isRecord(entry) || entry.project !== project) {
-                continue
-            }
-
-            const files = Array.isArray(entry.file) ? entry.file : [entry.file]
-
-            if (files.includes(templateFile)) {
-                return true
-            }
+        if (includedFiles(data).includes(templateFile)) {
+            return true
         }
 
         this.comment(
@@ -292,11 +284,15 @@ export class UploadsSbomsCheck extends FixableCheck {
 
     /**
      * One target per environment the SSH deploy jobs deploy to, or per host for
-     * a deploy job without an environment. A deploy job without a DEPLOY_HOST
-     * deploys elsewhere and is no target.
+     * a deploy job without an environment. A deploy job without a DEPLOY_HOST,
+     * or whose template's file is not included, deploys elsewhere and is no
+     * target.
      */
     private deployTargets(data: Job): DeployTarget[] {
-        const deployTemplates = policy().strings('sbom.server.deployTemplates')
+        const included = includedFiles(data)
+        const deployTemplates = Object.entries(policy().stringListMap('sbom.server.deployTemplates'))
+            .filter(([file]) => included.includes(file))
+            .flatMap(([, templates]) => templates)
         const defaults = policy().stringMap('sbom.server.deployTemplateEnvironments')
         const connection = policy().strings('sbom.server.connectionVariables')
         const globals = isRecord(data.variables) ? data.variables : {}
@@ -416,6 +412,21 @@ function appendPair(document: Document, key: string, value: unknown): unknown {
     }
 
     return pair.value
+}
+
+/** The files the pipeline includes from the template project. */
+function includedFiles(data: Job): string[] {
+    const project = policy().string('sbom.include.project')
+    const entries = Array.isArray(data.include) ? data.include : [data.include]
+
+    return entries
+        .filter((entry) => isRecord(entry) && entry.project === project)
+        .flatMap((entry) => {
+            const file = (entry as Job).file
+
+            return Array.isArray(file) ? file : [file]
+        })
+        .filter((file): file is string => typeof file === 'string')
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

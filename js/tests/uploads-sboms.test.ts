@@ -65,6 +65,9 @@ it('names a server job after the deploy job when its template sets no environmen
     const withHost = COMPLETE.replace(
         'PHP_VERSION: "8.5"\n',
         'PHP_VERSION: "8.5"\n  DEPLOY_HOST: "49.13.140.240"\n',
+    ).replace(
+        'include:\n',
+        'include:\n  - project: limenet/ci-cd-templates\n    ref: master\n    file: wordpress/deploy_sage.yml\n',
     )
     const project = scratch(`${withHost}
 deploy_Live:

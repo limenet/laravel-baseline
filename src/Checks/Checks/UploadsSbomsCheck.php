@@ -16,10 +16,12 @@ use Symfony\Component\Yaml\Yaml;
  * manifest the project has, and one server job per environment a deploy job
  * deploys to over SSH.
  *
- * A deploy job counts as an SSH deploy only when the file gives it a
- * DEPLOY_HOST: one that extends a deploy template for its rules but replaces
- * the script (a static site pushed to Netlify), or one from a node template
- * of the same name, has no server to describe.
+ * A deploy job counts as an SSH deploy only when it extends a template from
+ * an app deploy file the pipeline includes and the file gives it a
+ * DEPLOY_HOST: one that keeps a deploy template's rules but replaces the
+ * script (a static site pushed to Netlify), or one extending a template of the
+ * same name from hugo/ or node/ (a static site rsynced to a web host, Pages,
+ * Netlify, Cloudflare), has no server to describe.
  *
  * Server jobs are matched by environment rather than host: two environments
  * may share the DEPLOY_HOST written in the file and differ only in their
@@ -152,18 +154,8 @@ class UploadsSbomsCheck extends AbstractCiJobCheck implements FixableInterface
         $templateFile = $this->policy()->string('sbom.include.file');
         $include = $data['include'] ?? null;
 
-        $entries = is_array($include) && array_is_list($include) ? $include : [$include];
-
-        foreach ($entries as $entry) {
-            if (!is_array($entry) || ($entry['project'] ?? null) !== $project) {
-                continue;
-            }
-
-            $files = is_array($entry['file'] ?? null) ? $entry['file'] : [$entry['file'] ?? null];
-
-            if (in_array($templateFile, $files, true)) {
-                return true;
-            }
+        if (in_array($templateFile, $this->includedFiles($data), true)) {
+            return true;
         }
 
         $this->addComment('Missing include in '.self::CI_FILE.": include file '{$templateFile}' from project '{$project}'");
@@ -181,6 +173,49 @@ class UploadsSbomsCheck extends AbstractCiJobCheck implements FixableInterface
         ]);
 
         return false;
+    }
+
+    /**
+     * The files the pipeline includes from the template project.
+     *
+     * @param  array<string,mixed>  $data
+     * @return list<string>
+     */
+    private function includedFiles(array $data): array
+    {
+        $project = $this->policy()->string('sbom.include.project');
+        $include = $data['include'] ?? null;
+        $entries = is_array($include) && array_is_list($include) ? $include : [$include];
+        $files = [];
+
+        foreach ($entries as $entry) {
+            if (!is_array($entry) || ($entry['project'] ?? null) !== $project) {
+                continue;
+            }
+
+            $file = $entry['file'] ?? null;
+
+            foreach (is_array($file) ? $file : [$file] as $item) {
+                if (is_string($item)) {
+                    $files[] = $item;
+                }
+            }
+        }
+
+        return $files;
+    }
+
+    /**
+     * The deploy templates of the app deploy files the pipeline includes.
+     *
+     * @param  array<string,mixed>  $data
+     * @return list<string>
+     */
+    private function deployTemplates(array $data): array
+    {
+        $byFile = $this->policy()->stringListMap('sbom.server.deployTemplates');
+
+        return array_merge(...array_values(array_intersect_key($byFile, array_flip($this->includedFiles($data)))));
     }
 
     /**
@@ -312,15 +347,16 @@ class UploadsSbomsCheck extends AbstractCiJobCheck implements FixableInterface
 
     /**
      * One target per environment the SSH deploy jobs deploy to, or per host for
-     * a deploy job without an environment. A deploy job without a DEPLOY_HOST
-     * deploys elsewhere and is no target.
+     * a deploy job without an environment. A deploy job without a DEPLOY_HOST,
+     * or whose template's file is not included, deploys elsewhere and is no
+     * target.
      *
      * @param  array<string,mixed>  $data
      * @return list<array{job: string, environment: ?string, variables: array<string,string>}>
      */
     private function deployTargets(array $data): array
     {
-        $deployTemplates = $this->policy()->strings('sbom.server.deployTemplates');
+        $deployTemplates = $this->deployTemplates($data);
         $defaults = $this->policy()->stringMap('sbom.server.deployTemplateEnvironments');
         $connection = $this->policy()->strings('sbom.server.connectionVariables');
         $globals = is_array($data['variables'] ?? null) ? $data['variables'] : [];

@@ -1,6 +1,9 @@
 include:
   - project: 'limenet/ci-cd-templates'
     ref: master
+    file: 'laravel/deploy.yml'
+  - project: 'limenet/ci-cd-templates'
+    ref: master
     file: 'laravel/sbom.yml'
 
 stages:

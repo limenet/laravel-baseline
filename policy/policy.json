@@ -167,20 +167,24 @@
             "nameVariable": "SBOM_SERVER_NAME",
             "environmentAction": "prepare",
             "connectionVariables": ["DEPLOY_HOST", "DEPLOY_USER", "DEPLOY_SSH_PORT"],
-            "deployTemplates": [
-                ".deploy",
-                ".deploy_tagged",
-                ".deploy_default_branch",
-                ".deploy_bedrock",
-                ".deploy_bedrock_tagged",
-                ".deploy_bedrock_default_branch",
-                ".deploy_sage",
-                ".deploy_sage_tagged",
-                ".deploy_sage_default_branch",
-                ".deploy_radicle",
-                ".deploy_radicle_tagged",
-                ".deploy_radicle_default_branch"
-            ],
+            "deployTemplates": {
+                "laravel/deploy.yml": [".deploy", ".deploy_tagged", ".deploy_default_branch"],
+                "wordpress/deploy_bedrock.yml": [
+                    ".deploy_bedrock",
+                    ".deploy_bedrock_tagged",
+                    ".deploy_bedrock_default_branch"
+                ],
+                "wordpress/deploy_sage.yml": [
+                    ".deploy_sage",
+                    ".deploy_sage_tagged",
+                    ".deploy_sage_default_branch"
+                ],
+                "wordpress_radicle/deploy.yml": [
+                    ".deploy_radicle",
+                    ".deploy_radicle_tagged",
+                    ".deploy_radicle_default_branch"
+                ]
+            },
             "deployTemplateEnvironments": {
                 ".deploy_tagged": "production",
                 ".deploy_default_branch": "staging",
