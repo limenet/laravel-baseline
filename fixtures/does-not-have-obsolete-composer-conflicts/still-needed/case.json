@@ -1,0 +1,13 @@
+{
+    "check": "doesNotHaveObsoleteComposerConflicts",
+    "description": "passes while a conflict still holds the package back or is a deliberate floor",
+    "engines": [
+        "php"
+    ],
+    "profiles": [
+        "laravel",
+        "php",
+        "wordpress"
+    ],
+    "expect": "pass"
+}

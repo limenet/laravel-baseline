@@ -214,6 +214,43 @@ abstract class AbstractCheck implements CheckInterface
         );
     }
 
+    /**
+     * Package name => locked version, or null when there is no readable
+     * composer.lock to tell what is actually installed.
+     *
+     * @return array<string,string>|null
+     */
+    protected function lockedComposerVersions(): ?array
+    {
+        $file = $this->path('composer.lock');
+
+        if (!is_file($file)) {
+            return null;
+        }
+
+        $lock = json_decode((string) file_get_contents($file), true);
+
+        if (!is_array($lock)) {
+            return null;
+        }
+
+        $versions = [];
+
+        foreach (['packages', 'packages-dev'] as $section) {
+            if (!is_array($lock[$section] ?? null)) {
+                continue;
+            }
+
+            foreach ($lock[$section] as $package) {
+                if (is_array($package) && is_string($package['name'] ?? null) && is_string($package['version'] ?? null)) {
+                    $versions[$package['name']] = $package['version'];
+                }
+            }
+        }
+
+        return $versions;
+    }
+
     protected function getComposerPhpVersion(): ?string
     {
         $composerJson = $this->getComposerJson();

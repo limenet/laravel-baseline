@@ -1,0 +1,9 @@
+{
+    "packages": [],
+    "packages-dev": [
+        {
+            "name": "brianium/paratest",
+            "version": "v7.29.0"
+        }
+    ]
+}

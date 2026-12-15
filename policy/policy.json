@@ -213,6 +213,10 @@
     "periodic": {
         "defaultIntervalDays": 30
     },
+    "composerConflicts": {
+        "reviewIntervalDays": 14,
+        "applicationTypes": ["project", "wordpress-theme", "wordpress-plugin", "wordpress-muplugin"]
+    },
     "wordpress": {
         "themeVersionHook": "node -e 'const fs = require(\"fs\"); fs.writeFileSync(\"style.css\", fs.readFileSync(\"style.css\", \"utf8\").replace(/^([ \\t\\/*#@]*Version:[ \\t]*)[^\\r\\n]*?([ \\t]*(?:\\*\\/|\\?>)[^\\r\\n]*)?(\\r?)$/mi, \"$1${version}$2$3\"))'"
     },

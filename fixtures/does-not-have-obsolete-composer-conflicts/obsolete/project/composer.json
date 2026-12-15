@@ -1,0 +1,8 @@
+{
+    "name": "acme/app",
+    "type": "project",
+    "conflict": {
+        "acme/capped": ">=8.0",
+        "brianium/paratest": "7.26.1"
+    }
+}

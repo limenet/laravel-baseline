@@ -1,0 +1,8 @@
+{
+    "name": "acme/app",
+    "type": "project",
+    "conflict": {
+        "brianium/paratest": ">=7.30",
+        "symfony/cache": "<6.4.12"
+    }
+}

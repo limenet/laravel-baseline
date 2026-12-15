@@ -26,6 +26,7 @@ use Limenet\LaravelBaseline\Checks\Checks\DoesNotExcludeUnknownChecksCheck;
 use Limenet\LaravelBaseline\Checks\Checks\DoesNotHaveCopilotOrJunieAgentFilesCheck;
 use Limenet\LaravelBaseline\Checks\Checks\DoesNotHaveGuidelinesScriptCheck;
 use Limenet\LaravelBaseline\Checks\Checks\DoesNotHaveLaravelSimplifierInClaudeSettingsCheck;
+use Limenet\LaravelBaseline\Checks\Checks\DoesNotHaveObsoleteComposerConflictsCheck;
 use Limenet\LaravelBaseline\Checks\Checks\DoesNotHaveStalePublishedAssetsCheck;
 use Limenet\LaravelBaseline\Checks\Checks\DoesNotHaveStrayEnvFilesCheck;
 use Limenet\LaravelBaseline\Checks\Checks\DoesNotPinOldMailTemplateCheck;
@@ -78,6 +79,7 @@ use Limenet\LaravelBaseline\Checks\Checks\PhpVersionMatchesCiCheck;
 use Limenet\LaravelBaseline\Checks\Checks\PhpVersionMatchesDdevCheck;
 use Limenet\LaravelBaseline\Checks\Checks\RectorCoversAllPhpFilesCheck;
 use Limenet\LaravelBaseline\Checks\Checks\ReleaseItBumpsWordpressThemeVersionCheck;
+use Limenet\LaravelBaseline\Checks\Checks\ReviewsComposerConflictsCheck;
 use Limenet\LaravelBaseline\Checks\Checks\RunsBoostUpdateCheck;
 use Limenet\LaravelBaseline\Checks\Checks\RunsCiLintHookInClaudeSettingsCheck;
 use Limenet\LaravelBaseline\Checks\Checks\UpdatesDdevAddonsCheck;
@@ -146,6 +148,7 @@ class CheckRegistry
         DoesNotHaveCopilotOrJunieAgentFilesCheck::class,
         DoesNotHaveGuidelinesScriptCheck::class,
         DoesNotHaveLaravelSimplifierInClaudeSettingsCheck::class,
+        DoesNotHaveObsoleteComposerConflictsCheck::class,
         DoesNotHaveStalePublishedAssetsCheck::class,
         DoesNotHaveStrayEnvFilesCheck::class,
         DoesNotPinOldMailTemplateCheck::class,
@@ -198,6 +201,7 @@ class CheckRegistry
         PhpVersionMatchesDdevCheck::class,
         RectorCoversAllPhpFilesCheck::class,
         ReleaseItBumpsWordpressThemeVersionCheck::class,
+        ReviewsComposerConflictsCheck::class,
         RunsBoostUpdateCheck::class,
         RunsCiLintHookInClaudeSettingsCheck::class,
         UpdatesDdevAddonsCheck::class,

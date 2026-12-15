@@ -140,6 +140,7 @@ Every check below also runs in Laravel projects unless marked standalone-only.
 | `doesNotCallPeriodicBaselineOnUpdate` | ✓ | ✓ | flags `vendor/bin/baseline periodic` instead of the artisan command |
 | `doesNotExcludeUnknownChecks` | ✓ | ✓ | reads `.baseline.json`, against this profile’s checks |
 | `doesNotHaveCopilotOrJunieAgentFiles` | ✓ | ✓ | identical |
+| `doesNotHaveObsoleteComposerConflicts` | ✓ | ✓ | only when the composer `type` is an application (`project`, `wordpress-theme`, `wordpress-plugin`, `wordpress-muplugin`): a library's conflicts protect its consumers |
 | `doesNotSkipDeprecatedRectorRules` | ✓ | ✓ | identical |
 | `doesNotUseBothBaselineRunners` | ✓ | ✓ | identical |
 | `doesNotUseDeprecatedRectorPreparedSets` | ✓ | ✓ | identical |
@@ -167,6 +168,7 @@ Every check below also runs in Laravel projects unless marked standalone-only.
 | `phpstanLevelAtLeastEight` | ✓ | ✓ | identical |
 | `rectorCoversAllPhpFiles` | ✓ | ✓ | **standalone-only** |
 | `releaseItBumpsWordpressThemeVersion` |  | ✓ | **standalone-only**, themes only |
+| `reviewsComposerConflicts` | ✓ | ✓ | periodic, every 14 days; same `type` condition as `doesNotHaveObsoleteComposerConflicts`; recorded in `.baseline.json` |
 | `runsCiLintHookInClaudeSettings` | ✓ | ✓ | identical |
 | `updatesDdevAddons` | ✓ | ✓ | identical |
 | `updatesDependencies` | ✓ | ✓ | identical (periodic, every 30 days); recorded in `.baseline.json` |
@@ -341,6 +343,8 @@ class.
 - **`doesNotUseBothBaselineRunners()`** - Fails when `package.json` also declares `@limenet-ch/baseline`: the npm runner is the fallback for projects this package cannot reach, and in a Laravel project this one wins (reports the `npm uninstall` to run; never uninstalls for you)
 - **`doesNotUseHorizonWatcher()`** - Validates Spatie Horizon Watcher is NOT installed
 - 🔧 **`doesNotUseGreaterThanOrEqualConstraints()`** - Validates no `>=` version constraints in composer.json (use `^` or `~` instead) *(replaces `>=X.Y` with `^X.Y` in composer.json)*
+- 🔧 **`doesNotHaveObsoleteComposerConflicts()`** - Fails when a `conflict` entry in composer.json only excludes versions older than the one in `composer.lock`, e.g. `"brianium/paratest": "7.26.1"` with 7.29.0 installed: the release it was skipping has been superseded. Floors (`<6.4.12`) and bans (`*`) are deliberate and left alone, and so are the conflicts of a library, which protect its consumers *(removes the obsolete entries; run `composer update --lock` afterward to sync composer.lock)*
+- **`reviewsComposerConflicts()`** *(periodic, every 14 days)* - Only applies while composer.json has `conflict` entries that `composer.lock` cannot prove obsolete, such as a cap (`>=8.0`) or a skipped release nothing newer has replaced yet; fails until a developer confirms (via `limenet:laravel-baseline:periodic`) that each listed entry is still needed
 
 ### CI/CD & Deployment
 - **`hasCiJobs()`** - Validates GitLab CI pipeline jobs are properly configured (the `test` job may extend either `.test` or `.test_db`)

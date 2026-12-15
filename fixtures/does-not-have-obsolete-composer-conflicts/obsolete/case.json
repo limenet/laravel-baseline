@@ -1,0 +1,23 @@
+{
+    "check": "doesNotHaveObsoleteComposerConflicts",
+    "description": "removes a conflict on fix once the installed version is past the release it skipped",
+    "engines": [
+        "php"
+    ],
+    "profiles": [
+        "laravel",
+        "php",
+        "wordpress"
+    ],
+    "expect": "fail",
+    "fix": {
+        "expect": "pass",
+        "json": {
+            "composer.json": {
+                "conflict": {
+                    "acme/capped": ">=8.0"
+                }
+            }
+        }
+    }
+}

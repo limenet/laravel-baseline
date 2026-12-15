@@ -20,6 +20,7 @@
         "baseline",
         "npmScripts",
         "periodic",
+        "composerConflicts",
         "wordpress",
         "phpFileCoverage",
         "toolCache",
@@ -509,6 +510,23 @@
             "required": ["defaultIntervalDays"],
             "properties": {
                 "defaultIntervalDays": { "type": "integer", "minimum": 1 }
+            }
+        },
+        "composerConflicts": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["reviewIntervalDays", "applicationTypes"],
+            "properties": {
+                "reviewIntervalDays": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "How often reviewsComposerConflicts asks about composer.json conflict entries that still hold a package back."
+                },
+                "applicationTypes": {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "description": "The composer types whose conflict entries only affect the project itself. Any other type is installed by consumers, whom its conflicts protect, so they are left alone. A Laravel project counts as an application whatever its type."
+                }
             }
         },
         "wordpress": {

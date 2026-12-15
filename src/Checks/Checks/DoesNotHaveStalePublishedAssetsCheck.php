@@ -20,7 +20,7 @@ class DoesNotHaveStalePublishedAssetsCheck extends AbstractFixableCheck
 {
     public function fix(bool $dry = false): CheckResult
     {
-        $locked = $this->lockedVersions();
+        $locked = $this->lockedComposerVersions();
 
         if ($locked === null) {
             return CheckResult::PASS;
@@ -66,43 +66,6 @@ class DoesNotHaveStalePublishedAssetsCheck extends AbstractFixableCheck
         }
 
         return $this->fix(dry: true);
-    }
-
-    /**
-     * Package name => locked version, or null when there is no readable
-     * composer.lock to tell what is actually installed.
-     *
-     * @return array<string,string>|null
-     */
-    private function lockedVersions(): ?array
-    {
-        $file = $this->path('composer.lock');
-
-        if (!is_file($file)) {
-            return null;
-        }
-
-        $lock = json_decode((string) file_get_contents($file), true);
-
-        if (!is_array($lock)) {
-            return null;
-        }
-
-        $versions = [];
-
-        foreach (['packages', 'packages-dev'] as $section) {
-            if (!is_array($lock[$section] ?? null)) {
-                continue;
-            }
-
-            foreach ($lock[$section] as $package) {
-                if (is_array($package) && is_string($package['name'] ?? null) && is_string($package['version'] ?? null)) {
-                    $versions[$package['name']] = $package['version'];
-                }
-            }
-        }
-
-        return $versions;
     }
 
     /**

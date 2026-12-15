@@ -309,6 +309,8 @@ npm run ci-lint && npm run build && npm test
 - `getComposerJson(): ?array` - Get parsed composer.json
 - `getComposerPhpVersion(): ?string` - Extract PHP version from composer.json
 - `declaredComposerConstraint(string $package): ?string` - The constraint composer.json declares, from either require section
+- `lockedComposerVersions(): ?array` - Package => version from composer.lock (what is installed, not what is declared), or `null` without a readable lock file
+- `composerConflicts(): ComposerConflicts` (trait `InteractsWithComposerConflicts`) - The project's `conflict` entries, sorted into `obsolete()` (the installed version is past them) and `unresolved()`; empty for a library. Floors and bans are in neither
 - `composerPackageSatisfies(string $package, string $constraint): bool` - Whether the declared constraint *overlaps* the given one. Use for "this project might be on X"
 - `composerPackageAllowsBelow(string $package, string $version): bool` - Whether the declared constraint still admits anything below `$version`. Use for a **floor** — `composerPackageSatisfies()` is not one, since `^2.0` overlaps `>=2.6` while resolving to 2.0
 
