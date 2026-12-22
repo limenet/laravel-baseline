@@ -36,8 +36,10 @@ abstract class AbstractCheck implements CheckInterface
      * The first rector/rector that bundles driftingly/rector-laravel, as it
      * already bundled rector-phpunit and rector-pest, and declares a conflict
      * with the standalone package. The bundled rules keep the RectorLaravel\
-     * namespace and are newer than MIN_RECTOR_LARAVEL, so the rector.php this
-     * package writes is valid against either.
+     * namespace and are newer than MIN_RECTOR_LARAVEL, but come from
+     * rector-laravel's unreleased main, which renamed
+     * RouteActionCallableRector::NAMESPACE (hasRectorConfigWithConfiguredRules
+     * writes the key as a literal, valid against both).
      */
     protected const RECTOR_BUNDLES_LARAVEL = '2.9.5';
 

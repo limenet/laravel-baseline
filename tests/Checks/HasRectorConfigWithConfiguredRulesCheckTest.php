@@ -2,6 +2,7 @@
 
 use Limenet\LaravelBaseline\Checks\Checks\HasRectorConfigWithConfiguredRulesCheck;
 use Limenet\LaravelBaseline\Enums\CheckResult;
+use Limenet\LaravelBaseline\Project\Profile;
 
 $validRector = <<<'PHP'
 <?php
@@ -22,7 +23,7 @@ return static function (RectorConfig $config): void {
         ->withImportNames(importShortClasses: false)
         ->withRules([AddGenericReturnTypeToRelationsRector::class])
         ->withSets([LaravelBaselineSetList::REMOVE_DEFAULT_DOCBLOCKS])
-        ->withConfiguredRule(RouteActionCallableRector::class, [RouteActionCallableRector::NAMESPACE => 'App\Http\Controllers'])
+        ->withConfiguredRule(RouteActionCallableRector::class, ['namespace' => 'App\Http\Controllers'])
         ->withConfiguredRule(WhereToWhereLikeRector::class, [WhereToWhereLikeRector::USING_POSTGRES_DRIVER => false]);
     $config->withSetProviders(LaravelSetProvider::class);
 };
@@ -73,4 +74,84 @@ it('hasRectorConfigWithConfiguredRules passes when both rules are configured', f
     $this->withTempBasePath(['rector.php' => $validRector, 'composer.json' => json_encode(['name' => 'tmp'])]);
 
     expect(makeCheck(HasRectorConfigWithConfiguredRulesCheck::class)->check())->toBe(CheckResult::PASS);
+});
+
+/**
+ * A rector.php that configures both rules, its RouteActionCallableRector
+ * namespace keyed by $key.
+ */
+function configuredRulesRector(string $key): string
+{
+    return <<<PHP
+<?php
+
+use Rector\\Config\\RectorConfig;
+use RectorLaravel\\Rector\\MethodCall\\WhereToWhereLikeRector;
+use RectorLaravel\\Rector\\StaticCall\\RouteActionCallableRector;
+
+return RectorConfig::configure()
+    ->withConfiguredRule(RouteActionCallableRector::class, [{$key} => 'App\\Http\\Controllers'])
+    ->withConfiguredRule(WhereToWhereLikeRector::class, []);
+
+PHP;
+}
+
+it('hasRectorConfigWithConfiguredRules fails on RouteActionCallableRector::NAMESPACE, which the bundled rector-laravel renamed', function (string $key): void {
+    $project = makeProject(Profile::Laravel, ['rector.php' => configuredRulesRector($key)]);
+    [$check, $collector] = makeCheckWithCollector(HasRectorConfigWithConfiguredRulesCheck::class, $project);
+
+    expect($check->check())->toBe(CheckResult::FAIL)
+        ->and(implode("\n", $collector->all()))
+        ->toContain("RouteActionCallableRector::NAMESPACE in rector.php: replace it with its value, 'namespace'")
+        ->toContain('CONTROLLER_NAMESPACE');
+})->with([
+    'imported' => 'RouteActionCallableRector::NAMESPACE',
+    'fully qualified' => '\RectorLaravel\Rector\StaticCall\RouteActionCallableRector::NAMESPACE',
+]);
+
+it('hasRectorConfigWithConfiguredRules fix replaces RouteActionCallableRector::NAMESPACE with the literal key and appends nothing', function (string $key): void {
+    $project = makeProject(Profile::Laravel, ['rector.php' => configuredRulesRector($key)]);
+
+    expect(makeCheck(HasRectorConfigWithConfiguredRulesCheck::class, $project)->fix())->toBe(CheckResult::PASS)
+        ->and((string) file_get_contents($project->path('rector.php')))->toBe(configuredRulesRector("'namespace'"));
+})->with([
+    'imported' => 'RouteActionCallableRector::NAMESPACE',
+    'fully qualified' => '\RectorLaravel\Rector\StaticCall\RouteActionCallableRector::NAMESPACE',
+]);
+
+it('hasRectorConfigWithConfiguredRules accepts the literal key and the bundled CONTROLLER_NAMESPACE', function (string $key): void {
+    $project = makeProject(Profile::Laravel, ['rector.php' => configuredRulesRector($key)]);
+
+    expect(makeCheck(HasRectorConfigWithConfiguredRulesCheck::class, $project)->check())->toBe(CheckResult::PASS);
+})->with(["'namespace'", 'RouteActionCallableRector::CONTROLLER_NAMESPACE']);
+
+it('hasRectorConfigWithConfiguredRules fix appends only the rule that is missing', function (): void {
+    $project = makeProject(Profile::Laravel, ['rector.php' => <<<'PHP'
+<?php
+
+use Rector\Config\RectorConfig;
+use RectorLaravel\Rector\StaticCall\RouteActionCallableRector;
+
+return RectorConfig::configure()
+    ->withConfiguredRule(RouteActionCallableRector::class, ['namespace' => 'App\Http\Controllers']);
+
+PHP]);
+
+    expect(makeCheck(HasRectorConfigWithConfiguredRulesCheck::class, $project)->fix())->toBe(CheckResult::PASS);
+
+    $written = (string) file_get_contents($project->path('rector.php'));
+
+    expect(substr_count($written, 'withConfiguredRule(RouteActionCallableRector::class'))->toBe(1)
+        ->and(substr_count($written, 'withConfiguredRule(WhereToWhereLikeRector::class'))->toBe(1);
+});
+
+it('hasRectorConfigWithConfiguredRules fix writes the literal namespace key', function (): void {
+    $project = makeProject(Profile::Laravel, ['composer.json' => json_encode(['name' => 'tmp'])]);
+
+    expect(makeCheck(HasRectorConfigWithConfiguredRulesCheck::class, $project)->fix())->toBe(CheckResult::PASS);
+
+    expect((string) file_get_contents($project->path('rector.php')))
+        ->toContain("withConfiguredRule(RouteActionCallableRector::class, ['namespace' => 'App\\Http\\Controllers'])")
+        ->toContain('use RectorLaravel\Rector\StaticCall\RouteActionCallableRector;')
+        ->not->toContain('::NAMESPACE');
 });

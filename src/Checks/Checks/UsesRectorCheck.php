@@ -72,7 +72,7 @@ class UsesRectorCheck extends AbstractFixableCheck
         }
 
         if ($standalone) {
-            $this->addComment(self::RECTOR_LARAVEL.' keeps rector/rector below '.self::RECTOR_BUNDLES_LARAVEL.', which bundles it and conflicts with the standalone package: run `composer remove '.self::RECTOR_LARAVEL.'`, require rector/rector "^'.self::RECTOR_BUNDLES_LARAVEL.'", then `composer update rector/rector` — rector.php needs no change, the bundled rules keep the RectorLaravel namespace');
+            $this->addComment(self::RECTOR_LARAVEL.' keeps rector/rector below '.self::RECTOR_BUNDLES_LARAVEL.', which bundles it and conflicts with the standalone package: run `composer remove '.self::RECTOR_LARAVEL.'`, require rector/rector "^'.self::RECTOR_BUNDLES_LARAVEL.'", then `composer update rector/rector` — the bundled rules keep the RectorLaravel namespace; hasRectorConfigWithConfiguredRules rewrites the one constant they renamed in rector.php');
         } else {
             $this->addComment('rector/rector constraint admits releases without the bundled Laravel rules: require "^'.self::RECTOR_BUNDLES_LARAVEL.'" in composer.json, then run `composer update rector/rector`');
         }
