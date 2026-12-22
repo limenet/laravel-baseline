@@ -95,6 +95,20 @@ js/                                 # The npm runner (@limenet-ch/baseline)
 `js/src` and `js/dist` sit at the same depth on purpose, so `../../policy` resolves identically in
 source and in build output. Do not flatten that.
 
+## Consumers Update Every 10–45 Days
+
+Assume a consumer project updates its dependencies every 10–45 days, and updates this package in
+the same run. Two consequences:
+
+- A consumer skips releases. It may arrive at the current baseline from one several versions old,
+  with its other dependencies jumping just as far at once, so a check cannot rely on an intermediate
+  release having run its fix first.
+- When an upstream tool changes shape (Rector bundling `driftingly/rector-laravel` from 2.9.5 is
+  the example in `usesRector`), consumers sit in the old state for weeks. A check has to recognise
+  both the old and the new state, and its fix has to move a project to the new one — never back to
+  the old one. A project that pins the old state on purpose (`usesRector` accepts `rector/rector`
+  capped below 2.9.5) is left alone.
+
 ## Check Size Guidelines
 
 Keep each check **focused on a single concern**. When designing a check, distinguish between:
