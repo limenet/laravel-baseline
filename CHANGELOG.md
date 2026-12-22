@@ -3,6 +3,12 @@
 All notable changes to `laravel-baseline` will be documented in this file.
 
 
+## [2.28.0](https://github.com/limenet/laravel-baseline/compare/v2.27.2...v2.28.0) (2026-12-22)
+
+### Features
+
+* **php:** move Laravel projects to the rector-laravel bundled with Rector 2.9.5 ([4115a78](https://github.com/limenet/laravel-baseline/commit/4115a780e71ec65787825522726408772ce4e7cf))
+
 ## [2.27.2](https://github.com/limenet/laravel-baseline/compare/v2.27.0...v2.27.2) (2026-12-15)
 
 ### Bug Fixes
