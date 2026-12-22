@@ -26,8 +26,20 @@ abstract class AbstractCheck implements CheckInterface
      * valid against: 2.6.0 deleted LaravelSetProvider and moved its rules into
      * LaravelSetList::COMPOSER_BASED, and 2.6.1 is the first release requiring
      * the rector/rector ^2.6.4 that goes with it.
+     *
+     * Only a floor for a project that pins rector/rector below
+     * RECTOR_BUNDLES_LARAVEL; every other one drops the standalone package.
      */
     protected const MIN_RECTOR_LARAVEL = '2.7.0';
+
+    /**
+     * The first rector/rector that bundles driftingly/rector-laravel, as it
+     * already bundled rector-phpunit and rector-pest, and declares a conflict
+     * with the standalone package. The bundled rules keep the RectorLaravel\
+     * namespace and are newer than MIN_RECTOR_LARAVEL, so the rector.php this
+     * package writes is valid against either.
+     */
+    protected const RECTOR_BUNDLES_LARAVEL = '2.9.5';
 
     /**
      * The lowest rector/rector the rector.php this package writes is valid
