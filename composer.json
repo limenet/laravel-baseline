@@ -1,7 +1,7 @@
 {
     "name": "limenet/laravel-baseline",
     "description": "A highly opinionated Laravel baseline.",
-    "version": "2.28.0",
+    "version": "2.28.1",
     "keywords": [
         "Linus Metzler",
         "laravel",

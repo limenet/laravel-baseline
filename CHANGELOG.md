@@ -3,6 +3,12 @@
 All notable changes to `laravel-baseline` will be documented in this file.
 
 
+## [2.28.1](https://github.com/limenet/laravel-baseline/compare/v2.28.0...v2.28.1) (2026-12-22)
+
+### Bug Fixes
+
+* **php:** key RouteActionCallableRector's namespace by its literal for the rector-laravel bundled with Rector 2.9.5 ([51a6151](https://github.com/limenet/laravel-baseline/commit/51a6151c8004f6f92dd18eef920cc4d0e87a4a78))
+
 ## [2.28.0](https://github.com/limenet/laravel-baseline/compare/v2.27.2...v2.28.0) (2026-12-22)
 
 ### Features
