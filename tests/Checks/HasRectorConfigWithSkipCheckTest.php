@@ -163,3 +163,52 @@ it('hasRectorConfigWithSkip passes without server.php even without ServerVariabl
 
     expect(makeCheck(HasRectorConfigWithSkipCheck::class)->check())->toBe(CheckResult::PASS);
 });
+
+function lockWithRector(string $version): string
+{
+    return (string) json_encode(['packages' => [], 'packages-dev' => [['name' => 'rector/rector', 'version' => $version]]]);
+}
+
+it('hasRectorConfigWithSkip fails when EloquentQueryToModelStaticMethodRector is missing with the bundled rector-laravel installed', function () use ($laravel12Composer): void {
+    bindFakeComposer([]);
+    $this->withTempBasePath([
+        'rector.php' => skipRector(),
+        'composer.json' => json_encode($laravel12Composer),
+        'composer.lock' => lockWithRector('2.9.5'),
+    ]);
+
+    $check = makeCheck(HasRectorConfigWithSkipCheck::class);
+    expect($check->check())->toBe(CheckResult::FAIL);
+    expect($check->getComments()[0])->toContain('withSkip()')->toContain('EloquentQueryToModelStaticMethodRector');
+});
+
+it('hasRectorConfigWithSkip passes with EloquentQueryToModelStaticMethodRector skipped and the bundled rector-laravel installed', function () use ($laravel12Composer): void {
+    bindFakeComposer([]);
+    $rector = skipRector(
+        "use RectorLaravel\\Rector\\MethodCall\\EloquentQueryToModelStaticMethodRector;\n",
+        "            EloquentQueryToModelStaticMethodRector::class,\n",
+    );
+    $this->withTempBasePath([
+        'rector.php' => $rector,
+        'composer.json' => json_encode($laravel12Composer),
+        'composer.lock' => lockWithRector('v2.9.7'),
+    ]);
+
+    expect(makeCheck(HasRectorConfigWithSkipCheck::class)->check())->toBe(CheckResult::PASS);
+});
+
+it('hasRectorConfigWithSkip does not require EloquentQueryToModelStaticMethodRector below the bundled rector-laravel, where the rule does not exist', function (?string $lock) use ($laravel12Composer): void {
+    bindFakeComposer([]);
+    $files = ['rector.php' => skipRector(), 'composer.json' => json_encode($laravel12Composer)];
+
+    if ($lock !== null) {
+        $files['composer.lock'] = $lock;
+    }
+
+    $this->withTempBasePath($files);
+
+    expect(makeCheck(HasRectorConfigWithSkipCheck::class)->check())->toBe(CheckResult::PASS);
+})->with([
+    'rector 2.9.4' => [lockWithRector('2.9.4')],
+    'no composer.lock' => [null],
+]);

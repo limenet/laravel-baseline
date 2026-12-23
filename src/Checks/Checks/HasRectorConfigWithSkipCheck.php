@@ -37,6 +37,7 @@ class HasRectorConfigWithSkipCheck extends AbstractHasRectorConfigCheck
         'AppToResolveRector' => 'RectorLaravel\\Rector\\FuncCall\\AppToResolveRector',
         'CarbonToDateFacadeRector' => 'RectorLaravel\\Rector\\StaticCall\\CarbonToDateFacadeRector',
         'EloquentOrderByToLatestOrOldestRector' => 'RectorLaravel\\Rector\\MethodCall\\EloquentOrderByToLatestOrOldestRector',
+        'EloquentQueryToModelStaticMethodRector' => 'RectorLaravel\\Rector\\MethodCall\\EloquentQueryToModelStaticMethodRector',
         'MigrateToSimplifiedAttributeRector' => 'RectorLaravel\\Rector\\ClassMethod\\MigrateToSimplifiedAttributeRector',
         'NowFuncWithStartOfDayMethodCallToTodayFuncRector' => 'RectorLaravel\\Rector\\FuncCall\\NowFuncWithStartOfDayMethodCallToTodayFuncRector',
         'RedirectBackToBackHelperRector' => 'RectorLaravel\\Rector\\MethodCall\\RedirectBackToBackHelperRector',
@@ -119,7 +120,34 @@ class HasRectorConfigWithSkipCheck extends AbstractHasRectorConfigCheck
             $classes[] = 'ServerVariableToRequestFacadeRector';
         }
 
+        // Shipped in LARAVEL_CODE_QUALITY by the rector-laravel bundled with
+        // rector/rector 2.9.5+, and absent from every standalone release:
+        // it rewrites `User::query()->get()` to `User::all()` and
+        // `User::query()->with()` to `User::with()`, undoing the explicit
+        // query() entry point in favour of magic forwarded through
+        // __callStatic. Rector aborts on a skipped rule that does not exist,
+        // so it is only required once the installed Rector has it.
+        if ($this->installedRectorBundlesLaravel()) {
+            $classes[] = 'EloquentQueryToModelStaticMethodRector';
+        }
+
         return $classes;
+    }
+
+    /**
+     * Read from composer.lock, not the declared constraint: `^2.9.0` says
+     * nothing about whether 2.9.5 resolved, and naming the rule in withSkip()
+     * against an older Rector breaks the whole config.
+     */
+    private function installedRectorBundlesLaravel(): bool
+    {
+        $locked = $this->lockedComposerVersions()['rector/rector'] ?? null;
+
+        if ($locked === null || preg_match('/^v?(\d+\.\d+\.\d+)/', $locked, $matches) !== 1) {
+            return false;
+        }
+
+        return version_compare($matches[1], self::RECTOR_BUNDLES_LARAVEL, '>=');
     }
 
     /**

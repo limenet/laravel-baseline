@@ -130,3 +130,16 @@ PHP;
     expect($written)->not->toContain('use RectorLaravel\Rector\StaticCall\CarbonToDateFacadeRector;');
     expect(substr_count($written, 'CarbonToDateFacadeRector'))->toBe(1);
 });
+
+it('hasRectorConfigWithSkip fix imports EloquentQueryToModelStaticMethodRector with the bundled rector-laravel installed', function () use ($composer): void {
+    bindFakeComposer([]);
+    $rector = "<?php\n\nuse Rector\\Config\\RectorConfig;\n\nreturn RectorConfig::configure();\n";
+    $lock = ['packages' => [], 'packages-dev' => [['name' => 'rector/rector', 'version' => '2.9.6']]];
+    $this->withTempBasePath(['rector.php' => $rector, 'composer.json' => json_encode($composer), 'composer.lock' => json_encode($lock)]);
+
+    expect(makeCheck(HasRectorConfigWithSkipCheck::class)->fix())->toBe(CheckResult::PASS);
+
+    expect((string) file_get_contents(base_path('rector.php')))
+        ->toContain('EloquentQueryToModelStaticMethodRector::class')
+        ->toContain('use RectorLaravel\Rector\MethodCall\EloquentQueryToModelStaticMethodRector;');
+});
