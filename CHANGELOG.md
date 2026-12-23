@@ -3,6 +3,12 @@
 All notable changes to `laravel-baseline` will be documented in this file.
 
 
+## [2.29.0](https://github.com/limenet/laravel-baseline/compare/v2.28.1...v2.29.0) (2026-12-23)
+
+### Features
+
+* **php:** skip EloquentQueryToModelStaticMethodRector ([714c3e1](https://github.com/limenet/laravel-baseline/commit/714c3e189d3aa076d77b89452a1c89b97ce27da1))
+
 ## [2.28.1](https://github.com/limenet/laravel-baseline/compare/v2.28.0...v2.28.1) (2026-12-22)
 
 ### Bug Fixes
