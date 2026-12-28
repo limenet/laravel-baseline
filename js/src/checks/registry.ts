@@ -10,6 +10,7 @@ import { CiSetsNodeVersionCheck } from './ci-sets-node-version-check.js'
 import { DeniesEnvReadsInClaudeSettingsCheck } from './denies-env-reads-in-claude-settings-check.js'
 import { DoesNotExcludeUnknownChecksCheck } from './does-not-exclude-unknown-checks-check.js'
 import { DoesNotHaveCopilotOrJunieAgentFilesCheck } from './does-not-have-copilot-or-junie-agent-files-check.js'
+import { DoesNotHaveObsoleteNpmOverridesCheck } from './does-not-have-obsolete-npm-overrides-check.js'
 import { DoesNotUseBothBaselineRunnersCheck } from './does-not-use-both-baseline-runners-check.js'
 import { HardensNpmSupplyChainCheck } from './hardens-npm-supply-chain-check.js'
 import { HasCiJobsCheck } from './has-ci-jobs-check.js'
@@ -18,6 +19,7 @@ import { HasNpmScriptsCheck } from './has-npm-scripts-check.js'
 import { HasTrivyConfigCheck } from './has-trivy-config-check.js'
 import { IsCiLintCompleteCheck } from './is-ci-lint-complete-check.js'
 import { NodeVersionCheck } from './node-version-check.js'
+import { ReviewsNpmOverridesCheck } from './reviews-npm-overrides-check.js'
 import { RunsCiLintHookInClaudeSettingsCheck } from './runs-ci-lint-hook-in-claude-settings-check.js'
 import { UpdatesDependenciesCheck } from './updates-dependencies-check.js'
 import { UploadsSbomsCheck } from './uploads-sboms-check.js'
@@ -53,6 +55,7 @@ function checks(): CheckConstructor[] {
         DeniesEnvReadsInClaudeSettingsCheck,
         DoesNotExcludeUnknownChecksCheck,
         DoesNotHaveCopilotOrJunieAgentFilesCheck,
+        DoesNotHaveObsoleteNpmOverridesCheck,
         DoesNotUseBothBaselineRunnersCheck,
         HardensNpmSupplyChainCheck,
         HasCiJobsCheck,
@@ -61,6 +64,7 @@ function checks(): CheckConstructor[] {
         HasTrivyConfigCheck,
         IsCiLintCompleteCheck,
         NodeVersionCheck,
+        ReviewsNpmOverridesCheck,
         RunsCiLintHookInClaudeSettingsCheck,
         UpdatesDependenciesCheck,
         UploadsSbomsCheck,

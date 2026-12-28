@@ -78,7 +78,8 @@
                 "constraint",
                 "minReleaseAgeDays",
                 "minReleaseAgeExclude",
-                "engineStrict"
+                "engineStrict",
+                "overridesReviewIntervalDays"
             ],
             "properties": {
                 "minMajor": { "type": "string", "pattern": "^\\d+$" },
@@ -103,6 +104,11 @@
                 "engineStrict": {
                     "type": "boolean",
                     "description": "Whether .npmrc must set engine-strict, making the engines requirement enforced rather than advisory."
+                },
+                "overridesReviewIntervalDays": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "description": "How often reviewsNpmOverrides asks about package.json overrides that still change what npm installs."
                 }
             }
         },

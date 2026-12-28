@@ -1,0 +1,27 @@
+{
+    "check": "doesNotHaveObsoleteNpmOverrides",
+    "description": "removes the overrides npm no longer needs on fix, nested ones included, and keeps those that still change something",
+    "engines": [
+        "php",
+        "js"
+    ],
+    "profiles": [
+        "laravel",
+        "php",
+        "wordpress"
+    ],
+    "expect": "fail",
+    "fix": {
+        "expect": "pass",
+        "json": {
+            "package.json": {
+                "overrides": {
+                    "release-it": {
+                        "basic-ftp": "^6.2.1"
+                    },
+                    "rollup": "4.63.6"
+                }
+            }
+        }
+    }
+}

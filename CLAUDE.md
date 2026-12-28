@@ -325,6 +325,8 @@ npm run ci-lint && npm run build && npm test
 - `declaredComposerConstraint(string $package): ?string` - The constraint composer.json declares, from either require section
 - `lockedComposerVersions(): ?array` - Package => version from composer.lock (what is installed, not what is declared), or `null` without a readable lock file
 - `composerConflicts(): ComposerConflicts` (trait `InteractsWithComposerConflicts`) - The project's `conflict` entries, sorted into `obsolete()` (the installed version is past them) and `unresolved()`; empty for a library. Floors and bans are in neither
+- `npmOverrides(): NpmOverrides` (trait `InteractsWithNpmOverrides`; TS: `npmOverrides()` in `js/src/support/npm-overrides.ts`) - The project's `overrides`, sorted into `obsolete()` (going by the ranges package-lock.json records, every dependent gets an allowed version without the entry) and `unresolved()`; `withoutObsolete()` is the package.json to write back. The two implementations are held together by the shared fixtures and by mirrored unit tests; change both
+- `Support\NpmRange::parse(string $range): ?ConstraintInterface` - An npm range as a composer constraint. **Do not hand an npm range to `VersionParser`**: it reads `~1.2`, `1.2` and `>1.2` differently and rejects `^1.x`
 - `composerPackageSatisfies(string $package, string $constraint): bool` - Whether the declared constraint *overlaps* the given one. Use for "this project might be on X"
 - `composerPackageAllowsBelow(string $package, string $version): bool` - Whether the declared constraint still admits anything below `$version`. Use for a **floor** — `composerPackageSatisfies()` is not one, since `^2.0` overlaps `>=2.6` while resolving to 2.0
 

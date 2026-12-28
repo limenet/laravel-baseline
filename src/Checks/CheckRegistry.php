@@ -27,6 +27,7 @@ use Limenet\LaravelBaseline\Checks\Checks\DoesNotHaveCopilotOrJunieAgentFilesChe
 use Limenet\LaravelBaseline\Checks\Checks\DoesNotHaveGuidelinesScriptCheck;
 use Limenet\LaravelBaseline\Checks\Checks\DoesNotHaveLaravelSimplifierInClaudeSettingsCheck;
 use Limenet\LaravelBaseline\Checks\Checks\DoesNotHaveObsoleteComposerConflictsCheck;
+use Limenet\LaravelBaseline\Checks\Checks\DoesNotHaveObsoleteNpmOverridesCheck;
 use Limenet\LaravelBaseline\Checks\Checks\DoesNotHaveStalePublishedAssetsCheck;
 use Limenet\LaravelBaseline\Checks\Checks\DoesNotHaveStrayEnvFilesCheck;
 use Limenet\LaravelBaseline\Checks\Checks\DoesNotPinOldMailTemplateCheck;
@@ -80,6 +81,7 @@ use Limenet\LaravelBaseline\Checks\Checks\PhpVersionMatchesDdevCheck;
 use Limenet\LaravelBaseline\Checks\Checks\RectorCoversAllPhpFilesCheck;
 use Limenet\LaravelBaseline\Checks\Checks\ReleaseItBumpsWordpressThemeVersionCheck;
 use Limenet\LaravelBaseline\Checks\Checks\ReviewsComposerConflictsCheck;
+use Limenet\LaravelBaseline\Checks\Checks\ReviewsNpmOverridesCheck;
 use Limenet\LaravelBaseline\Checks\Checks\RunsBoostUpdateCheck;
 use Limenet\LaravelBaseline\Checks\Checks\RunsCiLintHookInClaudeSettingsCheck;
 use Limenet\LaravelBaseline\Checks\Checks\UpdatesDdevAddonsCheck;
@@ -149,6 +151,7 @@ class CheckRegistry
         DoesNotHaveGuidelinesScriptCheck::class,
         DoesNotHaveLaravelSimplifierInClaudeSettingsCheck::class,
         DoesNotHaveObsoleteComposerConflictsCheck::class,
+        DoesNotHaveObsoleteNpmOverridesCheck::class,
         DoesNotHaveStalePublishedAssetsCheck::class,
         DoesNotHaveStrayEnvFilesCheck::class,
         DoesNotPinOldMailTemplateCheck::class,
@@ -202,6 +205,7 @@ class CheckRegistry
         RectorCoversAllPhpFilesCheck::class,
         ReleaseItBumpsWordpressThemeVersionCheck::class,
         ReviewsComposerConflictsCheck::class,
+        ReviewsNpmOverridesCheck::class,
         RunsBoostUpdateCheck::class,
         RunsCiLintHookInClaudeSettingsCheck::class,
         UpdatesDdevAddonsCheck::class,

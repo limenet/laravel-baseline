@@ -141,6 +141,7 @@ Every check below also runs in Laravel projects unless marked standalone-only.
 | `doesNotExcludeUnknownChecks` | ✓ | ✓ | reads `.baseline.json`, against this profile’s checks |
 | `doesNotHaveCopilotOrJunieAgentFiles` | ✓ | ✓ | identical |
 | `doesNotHaveObsoleteComposerConflicts` | ✓ | ✓ | only when the composer `type` is an application (`project`, `wordpress-theme`, `wordpress-plugin`, `wordpress-muplugin`): a library's conflicts protect its consumers |
+| `doesNotHaveObsoleteNpmOverrides` | ✓ | ✓ | identical |
 | `doesNotSkipDeprecatedRectorRules` | ✓ | ✓ | identical |
 | `doesNotUseBothBaselineRunners` | ✓ | ✓ | identical |
 | `doesNotUseDeprecatedRectorPreparedSets` | ✓ | ✓ | identical |
@@ -169,6 +170,7 @@ Every check below also runs in Laravel projects unless marked standalone-only.
 | `rectorCoversAllPhpFiles` | ✓ | ✓ | **standalone-only** |
 | `releaseItBumpsWordpressThemeVersion` |  | ✓ | **standalone-only**, themes only |
 | `reviewsComposerConflicts` | ✓ | ✓ | periodic, every 14 days; same `type` condition as `doesNotHaveObsoleteComposerConflicts`; recorded in `.baseline.json` |
+| `reviewsNpmOverrides` | ✓ | ✓ | identical (periodic, every 14 days); recorded in `.baseline.json` |
 | `runsCiLintHookInClaudeSettings` | ✓ | ✓ | identical |
 | `updatesDdevAddons` | ✓ | ✓ | identical |
 | `updatesDependencies` | ✓ | ✓ | identical (periodic, every 30 days); recorded in `.baseline.json` |
@@ -231,6 +233,8 @@ State lives in `.baseline.json` at the project root (a JS project has no `config
 | --- | --- |
 | `nodeVersion` | identical |
 | `hardensNpmSupplyChain` | also requires `.npmrc` to exempt `@limenet-ch/baseline` from the cooldown (`min-release-age-exclude[]=@limenet-ch/baseline`, or a glob covering it), so a baseline fix lands without the 7-day wait |
+| `doesNotHaveObsoleteNpmOverrides` | identical |
+| `reviewsNpmOverrides` | identical (periodic, every 14 days) |
 | `hasEditorconfig` | identical |
 | `biomeUsesLocalSchema` | identical |
 | `biomeIgnoresCiArtifacts` | identical |
@@ -363,6 +367,8 @@ class.
 - **`phpVersionMatchesDdev()`** - Validates PHP version consistency with DDEV
 - 🔧 **`nodeVersion()`** - Validates the project pins Node >= 24 (the current LTS) in both `package.json` `engines.node` and `.nvmrc`, compatible with each other *(creates the missing constraint — establishing Node 24 when none is declared — and bumps a declaration that allows anything older to 24; a newer line such as Node 26 is left alone, and a conflict between existing `engines.node` and `.nvmrc` is reported, not auto-resolved)*
 - 🔧 **`hardensNpmSupplyChain()`** - Hardens npm against supply-chain attacks: requires `package.json` `engines.npm` >= 12 (npm 12 blocks dependency lifecycle scripts by default and refuses git/remote deps), `.npmrc` `engine-strict=true` so that requirement is enforced rather than advisory, and `.npmrc` `min-release-age=7` for a 7-day install cooldown that skips freshly-published (potentially compromised) versions *(sets `engines.npm` to `^12`, and upserts both `.npmrc` keys while preserving existing lines)*
+- 🔧 **`doesNotHaveObsoleteNpmOverrides()`** - Fails when an `overrides` entry in `package.json` no longer changes anything, going by the ranges `package-lock.json` records: every dependent would get a version the entry allows without it, e.g. `"undici": "^7.29.1"` once release-it asks for 7.30.2 itself, or nothing depends on the package any more. An entry with a version selector (`foo@^1`), a value that is not a semver range, or a package several entries target is never judged obsolete *(removes the obsolete entries; run `npm install` afterward to sync package-lock.json)*
+- **`reviewsNpmOverrides()`** *(periodic, every 14 days)* - Only applies while `package.json` has `overrides` that `package-lock.json` cannot prove obsolete, such as a pin that holds a package back or a version its dependents do not allow yet; fails until a developer confirms (via `limenet:laravel-baseline:periodic`) that each listed entry is still needed
 - 🔧 **`ddevHasPcovPackage()`** - Validates DDEV coverage configuration *(adds pcov to webimage_extra_packages and creates .ddev/php/90-custom.ini)*
 - **`ddevHasRedisAddon()`** - Validates DDEV Redis addon is installed and at minimum version 2.2.0
 - 🔧 **`ddevMutagenIgnoresNodeModules()`** - Validates DDEV Mutagen sync configuration *(creates mutagen.yml and fixes .gitignore)*

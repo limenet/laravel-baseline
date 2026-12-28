@@ -10,7 +10,8 @@
         "minReleaseAgeExclude": {
             "js": ["@limenet-ch/baseline"]
         },
-        "engineStrict": true
+        "engineStrict": true,
+        "overridesReviewIntervalDays": 14
     },
     "biome": {
         "configFile": "biome.json",
