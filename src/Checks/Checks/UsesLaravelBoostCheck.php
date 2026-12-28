@@ -8,6 +8,15 @@ use Limenet\LaravelBaseline\Support\JsonFile;
 
 class UsesLaravelBoostCheck extends AbstractFixableCheck
 {
+    private const string BASELINE_PACKAGE = 'limenet/laravel-baseline';
+
+    /**
+     * Boost reads a missing or empty "skills" list as "skills are off", and
+     * boost:update then never installs any. Any entry turns them on; the next
+     * boost:update replaces the list with every skill it installed.
+     */
+    private const array INITIAL_SKILLS = ['updating-dependencies'];
+
     public function fix(bool $dry = false): CheckResult
     {
         if (!$this->checkComposerPackages('laravel/boost')) {
@@ -77,6 +86,25 @@ class UsesLaravelBoostCheck extends AbstractFixableCheck
             }
         }
 
+        $skillsEnabled = ($boostConfig['skills'] ?? []) !== [];
+        $baselineSelected = in_array(self::BASELINE_PACKAGE, $boostConfig['packages'] ?? [], true);
+
+        if (!$skillsEnabled) {
+            $this->addComment('Laravel Boost v2 configuration incomplete: boost.json has no "skills", so boost:update installs none: Run "php artisan boost:install --skills"');
+
+            if ($dry) {
+                return CheckResult::FAIL;
+            }
+        }
+
+        if (!$baselineSelected) {
+            $this->addComment('Laravel Boost v2 configuration incomplete: boost.json must include packages: '.self::BASELINE_PACKAGE);
+
+            if ($dry) {
+                return CheckResult::FAIL;
+            }
+        }
+
         if ($dry) {
             return CheckResult::PASS;
         }
@@ -85,7 +113,9 @@ class UsesLaravelBoostCheck extends AbstractFixableCheck
         $alreadyCorrect = $missingAgents === []
             && $presentDisallowedAgents === []
             && ($boostConfig['guidelines'] ?? null) === true
-            && ($boostConfig['mcp'] ?? null) === true;
+            && ($boostConfig['mcp'] ?? null) === true
+            && $skillsEnabled
+            && $baselineSelected;
 
         if (!$alreadyCorrect) {
             $boostConfig['agents'] = array_values(array_diff(
@@ -94,6 +124,16 @@ class UsesLaravelBoostCheck extends AbstractFixableCheck
             ));
             $boostConfig['guidelines'] = true;
             $boostConfig['mcp'] = true;
+
+            if (!$skillsEnabled) {
+                $boostConfig['skills'] = self::INITIAL_SKILLS;
+                // Unset means true to Boost, which adds its Laravel Cloud skill.
+                $boostConfig['cloud'] ??= false;
+            }
+
+            if (!$baselineSelected) {
+                $boostConfig['packages'] = [...($boostConfig['packages'] ?? []), self::BASELINE_PACKAGE];
+            }
 
             JsonFile::write($boostJsonFile, $boostConfig, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
         }
