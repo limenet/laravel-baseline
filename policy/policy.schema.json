@@ -116,6 +116,8 @@
             "type": "object",
             "additionalProperties": false,
             "required": [
+                "package",
+                "ciLint",
                 "configFile",
                 "schema",
                 "ciArtifacts",
@@ -124,8 +126,26 @@
                 "claudeMd",
                 "ddev"
             ],
-            "description": "Biome's config file, the $schema it must point at, and the CI runner files it must not check. The local path under node_modules always matches the installed Biome, so the file does not need editing on every Biome update — a versioned remote URL does.",
+            "description": "Biome's npm package, how ci-lint runs it, its config file, the $schema it must point at, and the CI runner files it must not check. The local path under node_modules always matches the installed Biome, so the file does not need editing on every Biome update — a versioned remote URL does.",
             "properties": {
+                "package": {
+                    "type": "string",
+                    "description": "The npm package whose presence in package.json means the project uses Biome."
+                },
+                "ciLint": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["check", "fix"],
+                    "description": "The commands the ci-lint npm script switches between: `check` when $CI is true, `fix` everywhere else. Fixing in CI would only change the runner's own checkout and let the job pass.",
+                    "properties": {
+                        "check": {
+                            "type": "string"
+                        },
+                        "fix": {
+                            "type": "string"
+                        }
+                    }
+                },
                 "configFile": {
                     "type": "string",
                     "description": "Project-relative path of Biome's config file. Checked only when it exists; the baseline does not require a project to use Biome."

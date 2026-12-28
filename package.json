@@ -45,7 +45,7 @@
         "lint": "biome check js policy",
         "format": "biome check --write js policy",
         "test": "vitest run",
-        "ci-lint": "biome ci js policy && tsc -p tsconfig.json --noEmit",
+        "ci-lint": "if [ \"$CI\" = true ]; then biome ci js policy; else biome check --write js policy; fi && tsc -p tsconfig.json --noEmit",
         "prepack": "npm run build",
         "release": "GITHUB_TOKEN=$(gh auth token) release-it"
     },

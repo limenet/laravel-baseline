@@ -1,0 +1,11 @@
+{
+  "name": "acme",
+  "scripts": {
+    "build": "vite build",
+    "ci-lint": "tsc --noEmit && biome check . --write && baseline check"
+  },
+  "files": ["dist"],
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11"
+  }
+}

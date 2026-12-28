@@ -1,0 +1,20 @@
+{
+    "check": "biomeFixesInCiLint",
+    "description": "keeps the paths and the other steps of the script",
+    "engines": [
+        "php",
+        "js"
+    ],
+    "profiles": [
+        "laravel",
+        "php",
+        "wordpress"
+    ],
+    "expect": "fail",
+    "fix": {
+        "expect": "pass",
+        "files": {
+            "package.json": "{\n  \"name\": \"acme\",\n  \"scripts\": {\n    \"build\": \"vite build\",\n    \"ci-lint\": \"tsc --noEmit && if [ \\\"$CI\\\" = true ]; then biome ci .; else biome check --write .; fi && baseline check\"\n  },\n  \"files\": [\"dist\"],\n  \"devDependencies\": {\n    \"@biomejs/biome\": \"^2.6.11\"\n  }\n}\n"
+        }
+    }
+}

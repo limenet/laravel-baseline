@@ -1,0 +1,20 @@
+{
+    "check": "biomeFixesInCiLint",
+    "description": "makes a plain `biome check --write` report in CI, where its fixes would be discarded",
+    "engines": [
+        "php",
+        "js"
+    ],
+    "profiles": [
+        "laravel",
+        "php",
+        "wordpress"
+    ],
+    "expect": "fail",
+    "fix": {
+        "expect": "pass",
+        "files": {
+            "package.json": "{\n  \"name\": \"acme\",\n  \"scripts\": {\n    \"build\": \"vite build\",\n    \"ci-lint\": \"if [ \\\"$CI\\\" = true ]; then biome ci; else biome check --write; fi\"\n  },\n  \"files\": [\"dist\"],\n  \"devDependencies\": {\n    \"@biomejs/biome\": \"^2.6.11\"\n  }\n}\n"
+        }
+    }
+}

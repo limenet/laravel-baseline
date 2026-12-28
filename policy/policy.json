@@ -14,6 +14,11 @@
         "overridesReviewIntervalDays": 14
     },
     "biome": {
+        "package": "@biomejs/biome",
+        "ciLint": {
+            "check": "biome ci",
+            "fix": "biome check --write"
+        },
         "configFile": "biome.json",
         "schema": "./node_modules/@biomejs/biome/configuration_schema.json",
         "ciArtifacts": ["metadata.json"],

@@ -1,0 +1,11 @@
+{
+  "name": "acme",
+  "scripts": {
+    "build": "vite build",
+    "ci-lint": "eslint ."
+  },
+  "files": ["dist"],
+  "devDependencies": {
+    "eslint": "^10.0.0"
+  }
+}

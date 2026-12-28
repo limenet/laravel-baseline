@@ -1,5 +1,6 @@
 import type { Project } from '../project.js'
 import { AllowsToolingInClaudeSettingsCheck } from './allows-tooling-in-claude-settings-check.js'
+import { BiomeFixesInCiLintCheck } from './biome-fixes-in-ci-lint-check.js'
 import { BiomeIgnoresCiArtifactsCheck } from './biome-ignores-ci-artifacts-check.js'
 import { BiomeIgnoresClaudeMdCheck } from './biome-ignores-claude-md-check.js'
 import { BiomeIgnoresClaudeSkillsCheck } from './biome-ignores-claude-skills-check.js'
@@ -46,6 +47,7 @@ type CheckConstructor = (new (
 function checks(): CheckConstructor[] {
     return [
         AllowsToolingInClaudeSettingsCheck,
+        BiomeFixesInCiLintCheck,
         BiomeIgnoresCiArtifactsCheck,
         BiomeIgnoresClaudeMdCheck,
         BiomeIgnoresClaudeSkillsCheck,

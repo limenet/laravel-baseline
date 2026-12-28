@@ -4,6 +4,7 @@ namespace Limenet\LaravelBaseline\Checks;
 
 use Limenet\LaravelBaseline\Checks\Checks\AllowsToolingInClaudeSettingsCheck;
 use Limenet\LaravelBaseline\Checks\Checks\AsksBeforeDestructiveDbCommandsInClaudeSettingsCheck;
+use Limenet\LaravelBaseline\Checks\Checks\BiomeFixesInCiLintCheck;
 use Limenet\LaravelBaseline\Checks\Checks\BiomeIgnoresCiArtifactsCheck;
 use Limenet\LaravelBaseline\Checks\Checks\BiomeIgnoresClaudeMdCheck;
 use Limenet\LaravelBaseline\Checks\Checks\BiomeIgnoresClaudeSkillsCheck;
@@ -128,6 +129,7 @@ class CheckRegistry
     private static array $checks = [
         AllowsToolingInClaudeSettingsCheck::class,
         AsksBeforeDestructiveDbCommandsInClaudeSettingsCheck::class,
+        BiomeFixesInCiLintCheck::class,
         BiomeIgnoresCiArtifactsCheck::class,
         BiomeIgnoresClaudeMdCheck::class,
         BiomeIgnoresClaudeSkillsCheck::class,

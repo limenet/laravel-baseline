@@ -1,0 +1,10 @@
+{
+  "name": "acme",
+  "scripts": {
+    "build": "vite build"
+  },
+  "files": ["dist"],
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11"
+  }
+}

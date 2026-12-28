@@ -1,0 +1,14 @@
+{
+    "check": "biomeFixesInCiLint",
+    "description": "passes when the project does not install Biome",
+    "engines": [
+        "php",
+        "js"
+    ],
+    "profiles": [
+        "laravel",
+        "php",
+        "wordpress"
+    ],
+    "expect": "pass"
+}

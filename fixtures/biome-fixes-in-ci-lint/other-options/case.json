@@ -1,0 +1,20 @@
+{
+    "check": "biomeFixesInCiLint",
+    "description": "fails and leaves options alone that `biome ci` does not accept",
+    "engines": [
+        "php",
+        "js"
+    ],
+    "profiles": [
+        "laravel",
+        "php",
+        "wordpress"
+    ],
+    "expect": "fail",
+    "fix": {
+        "expect": "fail",
+        "files": {
+            "package.json": "{\n  \"name\": \"acme\",\n  \"scripts\": {\n    \"build\": \"vite build\",\n    \"ci-lint\": \"biome check --write --unsafe\"\n  },\n  \"files\": [\"dist\"],\n  \"devDependencies\": {\n    \"@biomejs/biome\": \"^2.6.11\"\n  }\n}\n"
+        }
+    }
+}

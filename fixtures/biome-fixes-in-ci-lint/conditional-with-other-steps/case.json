@@ -1,0 +1,14 @@
+{
+    "check": "biomeFixesInCiLint",
+    "description": "passes with paths on the Biome commands and other steps around them",
+    "engines": [
+        "php",
+        "js"
+    ],
+    "profiles": [
+        "laravel",
+        "php",
+        "wordpress"
+    ],
+    "expect": "pass"
+}

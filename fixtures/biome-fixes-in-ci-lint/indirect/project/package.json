@@ -1,0 +1,11 @@
+{
+  "name": "acme",
+  "scripts": {
+    "build": "vite build",
+    "ci-lint": "npm run lint -- --write"
+  },
+  "files": ["dist"],
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11"
+  }
+}

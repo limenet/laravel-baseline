@@ -20,6 +20,9 @@ level). For frontend changes, also run the following — on the host, not throug
 npm run ci-lint
 ```
 
+In a project using Biome, this applies Biome's fixes to the working tree; only CI (`CI=true`) reports
+without fixing. Commit the files it changes.
+
 All code must pass these checks before being committed.
 
 ### Use DDEV for artisan and composer — but not for npm

@@ -125,6 +125,7 @@ Every check below also runs in Laravel projects unless marked standalone-only.
 | Check | `php` | `wordpress` | Relationship to the Laravel runner |
 | --- | --- | --- | --- |
 | `allowsToolingInClaudeSettings` | ✓ | ✓ | requires the shared and `ddev composer` allow entries, not the artisan ones |
+| `biomeFixesInCiLint` | ✓ | ✓ | identical |
 | `biomeIgnoresCiArtifacts` | ✓ | ✓ | identical |
 | `biomeIgnoresClaudeMd` | ✓ | ✓ | identical |
 | `biomeIgnoresClaudeSkills` | ✓ | ✓ | identical |
@@ -214,9 +215,12 @@ Wire it into the `ci-lint` npm script so CI and the Claude Stop hook both run it
 
 ```json
 "scripts": {
-    "ci-lint": "biome ci . && tsc --noEmit && baseline check"
+    "ci-lint": "if [ \"$CI\" = true ]; then biome ci; else biome check --write; fi && tsc --noEmit && baseline check"
 }
 ```
+
+The conditional is what `biomeFixesInCiLint` requires of a project using Biome: fixes are applied
+locally, while CI only reports.
 
 State lives in `.baseline.json` at the project root (a JS project has no `config/` directory):
 
@@ -237,6 +241,7 @@ State lives in `.baseline.json` at the project root (a JS project has no `config
 | `reviewsNpmOverrides` | identical (periodic, every 14 days) |
 | `hasEditorconfig` | identical |
 | `biomeUsesLocalSchema` | identical |
+| `biomeFixesInCiLint` | identical |
 | `biomeIgnoresCiArtifacts` | identical |
 | `biomeIgnoresClaudeMd` | identical |
 | `biomeIgnoresClaudeSkills` | identical |
@@ -381,6 +386,7 @@ class.
 - 🔧 **`usesReleaseIt()`** - Validates automated release management *(partial: creates/fixes .release-it.json and adds release npm script if packages installed)*
 - 🔧 **`wordpressThemeVersionMatchesComposer()`** - Validates the `Version:` header in `style.css` matches `composer.json`'s `version`, which `@release-it/bumper` keeps current *(wordpress profile, themes only; rewrites the header from composer.json, or seeds composer.json's `version` from the theme when it has none)*
 - **`hasNpmScripts()`** - Validates required npm build scripts
+- 🔧 **`biomeFixesInCiLint()`** - Validates that the `ci-lint` npm script of a project using Biome fixes locally and only reports in CI: `if [ "$CI" = true ]; then biome ci; else biome check --write; fi`, with paths or other steps around it as needed. `biome ci` alone never fixes anything, and `biome check --write` alone fixes CI's own checkout, so the job passes on unformatted code. Passes when `@biomejs/biome` is not in `package.json`. *(rewrites a plain `biome ci` or `biome check [--write]` step in place, keeping its paths and the other steps; a step with other options, or one that reaches Biome through another npm script, is only reported)*
 - 🔧 **`biomeIgnoresCiArtifacts()`** - Validates that `biome.json`, when the project has one, keeps Biome away from the files a CI runner leaves in the project root — `metadata.json`, which the GitLab runner extracts with the cache key whenever it restores a cache. Evaluates `files.includes` the way Biome does (in order, last match wins, no `includes` meaning every file), so an allowlist that never reaches the root passes. *(appends `"!metadata.json"` to the end of `files.includes` as a targeted text edit; a config without `files.includes` is only reported)*
 - 🔧 **`biomeIgnoresClaudeMd()`** - Validates that `biome.json`, when the project has one, keeps Biome away from `CLAUDE.md`, which Laravel Boost regenerates on `boost:update`; Biome 2.6+ formats Markdown, so the two would keep rewriting each other's output. Evaluates `files.includes` like `biomeIgnoresCiArtifacts()`, so `!**/CLAUDE.md` or `!**/*.md` count as well. *(appends `"!CLAUDE.md"` to the end of `files.includes` as a targeted text edit; a config without `files.includes` is only reported)*
 - 🔧 **`biomeIgnoresClaudeSkills()`** - Validates that `biome.json`, when the project has one, keeps Biome away from `.claude/skills`. The skills there are installed copies, and Biome 2.6+ formats Markdown, inserting a blank line after the frontmatter's opening `---` that breaks them. Evaluates `files.includes` like `biomeIgnoresCiArtifacts()`, probing a skill file inside the directory, so `!.claude`, `!.claude/skills/**` or `!**/*.md` count as well. *(appends `"!.claude/skills"` to the end of `files.includes` as a targeted text edit; a config without `files.includes` is only reported)*

@@ -1,5 +1,6 @@
-import { findNodeAtLocation, type Node, type ParseError, parseTree } from 'jsonc-parser'
+import { findNodeAtLocation, type Node } from 'jsonc-parser'
 import { policy } from '../policy.js'
+import { parseJsonc } from '../support/jsonc.js'
 import { type CheckResult, FixableCheck } from './check.js'
 
 /**
@@ -24,7 +25,7 @@ export abstract class BiomeIgnoresCheck extends FixableCheck {
             return 'pass'
         }
 
-        const root = parse(contents)
+        const root = parseJsonc(contents)
 
         if (root?.type !== 'object') {
             this.comment(`${configFile} is not valid JSON`)
@@ -99,14 +100,6 @@ export abstract class BiomeIgnoresCheck extends FixableCheck {
     }
 }
 
-/** The document's root, or undefined when the source is not valid JSONC. */
-function parse(contents: string): Node | undefined {
-    const errors: ParseError[] = []
-    const root = parseTree(contents, errors, { allowTrailingComma: true })
-
-    return errors.length === 0 ? root : undefined
-}
-
 /**
  * Whether Biome processes a file: no includes means everything, otherwise the
  * last matching pattern decides.
@@ -164,7 +157,7 @@ function matches(glob: string, file: string): boolean {
  * line, indented like the entry before it, when the array spans lines.
  */
 function appendExclusion(contents: string, pattern: string): string {
-    const root = parse(contents)
+    const root = parseJsonc(contents)
     const includes = root === undefined ? undefined : findNodeAtLocation(root, ['files', 'includes'])
     const last = includes?.children?.at(-1)
 
