@@ -3,6 +3,17 @@
 All notable changes to `laravel-baseline` will be documented in this file.
 
 
+## [2.30.0](https://github.com/limenet/laravel-baseline/compare/v2.29.0...v2.30.0) (2026-12-28)
+
+### Features
+
+* add biomeFixesInCiLint check ([fe27d8c](https://github.com/limenet/laravel-baseline/commit/fe27d8c0b15f1980fcee91629cda1771114859f0))
+* **policy:** add doesNotHaveObsoleteNpmOverrides and reviewsNpmOverrides checks ([19e568a](https://github.com/limenet/laravel-baseline/commit/19e568a216b2210608378427478fbf527b427d88))
+
+### Bug Fixes
+
+* **php:** enable Boost skills in usesLaravelBoost ([020e1bc](https://github.com/limenet/laravel-baseline/commit/020e1bc7233122b0e48db5f989ac3c07fbfbbb4e))
+
 ## [2.29.0](https://github.com/limenet/laravel-baseline/compare/v2.28.1...v2.29.0) (2026-12-23)
 
 ### Features
