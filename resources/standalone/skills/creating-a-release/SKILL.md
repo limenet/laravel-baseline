@@ -172,5 +172,7 @@ The relevant config the baseline enforces:
 
 - `package.json` → `scripts.release` = `"release-it"`
 - `.release-it.json` → `plugins['@release-it/bumper'].out` = `{ "file": "composer.json", "path": "version" }`
+- Projects using Biome: `.release-it.json` → `hooks['after:bump']` includes a command formatting
+  `composer.json` with Biome, because the bumper rewrites the whole file
 - WordPress themes: `.release-it.json` → `hooks['after:bump']` includes a command rewriting the
   `Version:` header of `style.css`

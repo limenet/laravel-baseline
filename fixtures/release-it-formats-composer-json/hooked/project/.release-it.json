@@ -1,0 +1,15 @@
+{
+    "hooks": {
+        "after:bump": [
+            "npx biome check --write --no-errors-on-unmatched composer.json"
+        ]
+    },
+    "plugins": {
+        "@release-it/bumper": {
+            "out": {
+                "file": "composer.json",
+                "path": "version"
+            }
+        }
+    }
+}

@@ -118,6 +118,7 @@
             "required": [
                 "package",
                 "ciLint",
+                "composerJsonHook",
                 "configFile",
                 "schema",
                 "ciArtifacts",
@@ -145,6 +146,10 @@
                             "type": "string"
                         }
                     }
+                },
+                "composerJsonHook": {
+                    "type": "string",
+                    "description": "The release-it after:bump hook releaseItFormatsComposerJson adds: undoes the bumper's re-serialisation of composer.json before release-it commits it. --no-errors-on-unmatched keeps the release going in a project whose biome.json excludes composer.json."
                 },
                 "configFile": {
                     "type": "string",

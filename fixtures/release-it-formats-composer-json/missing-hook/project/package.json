@@ -1,0 +1,7 @@
+{
+    "devDependencies": {
+        "@biomejs/biome": "^2.6.12",
+        "@release-it/bumper": "^8.0.1",
+        "release-it": "^21.3.0"
+    }
+}

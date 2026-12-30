@@ -1,0 +1,25 @@
+{
+    "check": "releaseItFormatsComposerJson",
+    "description": "fails when nothing formats composer.json after the bump, and appends the after:bump hook on fix",
+    "engines": [
+        "php"
+    ],
+    "profiles": [
+        "laravel",
+        "php",
+        "wordpress"
+    ],
+    "expect": "fail",
+    "fix": {
+        "expect": "pass",
+        "json": {
+            ".release-it.json": {
+                "hooks.after:bump": [
+                    "npm run build",
+                    "npx biome check --write --no-errors-on-unmatched composer.json"
+                ],
+                "plugins.@release-it/bumper.out.file": "composer.json"
+            }
+        }
+    }
+}

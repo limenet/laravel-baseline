@@ -1,0 +1,6 @@
+{
+    "devDependencies": {
+        "@release-it/bumper": "^8.0.1",
+        "release-it": "^21.3.0"
+    }
+}

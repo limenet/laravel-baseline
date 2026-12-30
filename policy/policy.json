@@ -19,6 +19,7 @@
             "check": "biome ci",
             "fix": "biome check --write"
         },
+        "composerJsonHook": "npx biome check --write --no-errors-on-unmatched composer.json",
         "configFile": "biome.json",
         "schema": "./node_modules/@biomejs/biome/configuration_schema.json",
         "ciArtifacts": ["metadata.json"],

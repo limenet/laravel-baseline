@@ -1,0 +1,13 @@
+{
+    "hooks": {
+        "after:bump": "npm run build"
+    },
+    "plugins": {
+        "@release-it/bumper": {
+            "out": {
+                "file": "composer.json",
+                "path": "version"
+            }
+        }
+    }
+}

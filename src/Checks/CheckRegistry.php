@@ -81,6 +81,7 @@ use Limenet\LaravelBaseline\Checks\Checks\PhpVersionMatchesCiCheck;
 use Limenet\LaravelBaseline\Checks\Checks\PhpVersionMatchesDdevCheck;
 use Limenet\LaravelBaseline\Checks\Checks\RectorCoversAllPhpFilesCheck;
 use Limenet\LaravelBaseline\Checks\Checks\ReleaseItBumpsWordpressThemeVersionCheck;
+use Limenet\LaravelBaseline\Checks\Checks\ReleaseItFormatsComposerJsonCheck;
 use Limenet\LaravelBaseline\Checks\Checks\ReviewsComposerConflictsCheck;
 use Limenet\LaravelBaseline\Checks\Checks\ReviewsNpmOverridesCheck;
 use Limenet\LaravelBaseline\Checks\Checks\RunsBoostUpdateCheck;
@@ -207,6 +208,7 @@ class CheckRegistry
         PhpVersionMatchesDdevCheck::class,
         RectorCoversAllPhpFilesCheck::class,
         ReleaseItBumpsWordpressThemeVersionCheck::class,
+        ReleaseItFormatsComposerJsonCheck::class,
         ReviewsComposerConflictsCheck::class,
         ReviewsNpmOverridesCheck::class,
         RunsBoostUpdateCheck::class,

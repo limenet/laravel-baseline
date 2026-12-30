@@ -170,6 +170,7 @@ Every check below also runs in Laravel projects unless marked standalone-only.
 | `phpstanLevelAtLeastEight` | ✓ | ✓ | identical |
 | `rectorCoversAllPhpFiles` | ✓ | ✓ | **standalone-only** |
 | `releaseItBumpsWordpressThemeVersion` |  | ✓ | **standalone-only**, themes only |
+| `releaseItFormatsComposerJson` | ✓ | ✓ | identical |
 | `reviewsComposerConflicts` | ✓ | ✓ | periodic, every 14 days; same `type` condition as `doesNotHaveObsoleteComposerConflicts`; recorded in `.baseline.json` |
 | `reviewsNpmOverrides` | ✓ | ✓ | identical (periodic, every 14 days); recorded in `.baseline.json` |
 | `runsCiLintHookInClaudeSettings` | ✓ | ✓ | identical |
@@ -385,6 +386,7 @@ class.
 ### Build & Release
 - 🔧 **`bumpsComposer()`** - Validates automatic composer dependency bumping *(adds `composer bump` to post-update-cmd)*
 - 🔧 **`releaseItBumpsWordpressThemeVersion()`** - Validates `.release-it.json` has an `after:bump` hook that rewrites the `Version:` header of `style.css`, so a release bumps the theme along with composer.json *(wordpress profile, themes only; adds a `node -e` one-liner from `policy/policy.json` to the hooks)*
+- 🔧 **`releaseItFormatsComposerJson()`** - Validates that a project using Biome has an `after:bump` hook in `.release-it.json` that formats `composer.json` with Biome. `@release-it/bumper` re-serialises the whole file and expands short arrays, so without the hook a release commit can fail `biome ci` in the tag pipeline. A hook counts when it runs `biome` with `--write` or `--fix` and names `composer.json`. Passes when `@biomejs/biome` is not in `package.json`; warns without a `.release-it.json`. *(adds `npx biome check --write --no-errors-on-unmatched composer.json` to the hooks, keeping existing ones)*
 - 🔧 **`usesReleaseIt()`** - Validates automated release management *(partial: creates/fixes .release-it.json and adds release npm script if packages installed)*
 - 🔧 **`wordpressThemeVersionMatchesComposer()`** - Validates the `Version:` header in `style.css` matches `composer.json`'s `version`, which `@release-it/bumper` keeps current *(wordpress profile, themes only; rewrites the header from composer.json, or seeds composer.json's `version` from the theme when it has none)*
 - **`hasNpmScripts()`** - Validates required npm build scripts
