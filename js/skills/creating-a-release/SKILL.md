@@ -63,6 +63,15 @@ Gather what follows, then put every open question to the user in **one** `AskUse
 
 If the user chose to push, push now — the pipeline that push starts is the one step 2 waits for.
 
+Then keep the machine awake, so it does not go to sleep halfway through an unattended wait:
+
+```bash
+command -v caffeinate >/dev/null && { nohup caffeinate -i -t 14400 >/dev/null 2>&1 & echo $!; }
+```
+
+Note the PID it prints; step 5 needs it. `caffeinate` only exists on macOS — if nothing is printed,
+carry on without it. `-t` ends it after four hours should step 5 never run.
+
 ### 2. Wait for CI to be green
 
 A release tags whatever `HEAD` is, so that commit has to have passed CI first.
@@ -149,6 +158,17 @@ couple of times over about a minute before concluding the project runs nothing o
 so. Report the outcome either way. If the tag pipeline fails, report the failing job and stop: the
 tag is already public, so do **not** delete, move or re-create it — fixing the failure is a
 separate change.
+
+### 5. Clean up
+
+Run this step however the release ended — also when step 2, 3 or 4 told you to stop. If step 1
+started `caffeinate`, end it so the machine can sleep again:
+
+```bash
+kill <pid>
+```
+
+Use the PID from step 1, not `killall caffeinate`, which would also end one the user started.
 
 ## Conventions
 

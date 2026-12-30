@@ -64,6 +64,15 @@ Gather what follows, then put every open question to the user in **one** `AskUse
 
 If the user chose to push, push now — the pipeline that push starts is the one step 2 waits for.
 
+Then keep the machine awake, so it does not go to sleep halfway through an unattended wait:
+
+```bash
+command -v caffeinate >/dev/null && { nohup caffeinate -i -t 14400 >/dev/null 2>&1 & echo $!; }
+```
+
+Note the PID it prints; step 5 needs it. `caffeinate` only exists on macOS — if nothing is printed,
+carry on without it. `-t` ends it after four hours should step 5 never run.
+
 ### 2. Wait for CI to be green
 
 A release tags whatever `HEAD` is, so that commit has to have passed CI first.
@@ -152,6 +161,21 @@ couple of times over about a minute before concluding the project runs nothing o
 so. Report the outcome either way. If the tag pipeline fails, report the failing job and stop: the
 tag is already public, so do **not** delete, move or re-create it — fixing the failure is a
 separate change.
+
+### 5. Clean up
+
+Run this step however the release ended — also when step 2, 3 or 4 told you to stop. Write the
+report to the user first, then stop the DDEV project and let the machine sleep again:
+
+```bash
+# <pid> is the caffeinate PID from step 1; without one, leave out the kill
+nohup sh -c 'sleep 60; ddev stop; kill <pid>' >/dev/null 2>&1 &
+```
+
+The delay is deliberate, do not run `ddev stop` directly: the project's Claude Stop hook runs
+`ddev composer run ci-lint` as soon as you finish, and that starts a stopped project again. Tell the
+user that DDEV stops in about a minute. `ddev stop` keeps the database; do not use
+`ddev poweroff` or `ddev stop --all`, which stop other projects too.
 
 ## Conventions
 
