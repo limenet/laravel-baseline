@@ -148,6 +148,16 @@ function nodePackageJson(?string $engines): string
 }
 
 /**
+ * Helper: a biome.json with the given files.includes.
+ *
+ * @param  list<string>  $includes
+ */
+function biomeWithIncludes(array $includes): string
+{
+    return json_encode(['files' => ['includes' => $includes]], JSON_UNESCAPED_SLASHES);
+}
+
+/**
  * Helper: bind a fake Composer instance with predefined package availability map.
  *
  * @param  array<string,bool>  $map

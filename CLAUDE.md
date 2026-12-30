@@ -200,6 +200,11 @@ tests/Checks/
 - `makeCheckWithCollector(CheckClass::class, ?Project $project = null)` - Returns `[$check, $collector]` tuple for comment verification
 - `bindFakeComposer(['package' => true/false])` - Mock composer package checks (Laravel project only)
 - `makeProject(Profile::Php|Profile::WordPress, ['path' => 'contents'])` - A standalone `FilesystemProject` in a fresh temp directory; its packages come from the composer.json you write, not from `bindFakeComposer`
+- `biomeWithIncludes(['**', '!dir'])` - The contents of a `biome.json` with the given `files.includes`
+
+A helper used by more than one test file belongs in `tests/Helpers.php`, which `tests/Pest.php` loads
+for every worker. Declared in a test file, it is undefined in any parallel worker that has not loaded
+that file.
 
 A check that applies outside Laravel needs tests for those profiles too — pass `makeProject(...)` as
 the second argument, and give its fixtures a `"profiles"` list.
@@ -285,7 +290,8 @@ the classes; values move.
 Always run the full test suite after adding a new check:
 
 ```bash
-composer test
+composer test            # serial
+composer test-parallel   # the same suite across 8 workers, for a faster run
 ```
 
 Adding a new check to the registry can affect other tests (e.g., tests that count total checks or iterate over all registered checks). Do not rely solely on running tests for the new check.

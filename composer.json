@@ -74,6 +74,7 @@
         "prepare": "@php vendor/bin/testbench package:discover --ansi",
         "analyse": "vendor/bin/phpstan analyse --memory-limit=1G",
         "test": "php -d memory_limit=512M vendor/bin/pest",
+        "test-parallel": "php -d memory_limit=512M vendor/bin/pest --parallel --processes=8 --passthru-php=\"'-d' 'memory_limit=512M'\"",
         "test-coverage": "php -d memory_limit=512M vendor/bin/pest --coverage",
         "format": "vendor/bin/pint --parallel"
     },

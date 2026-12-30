@@ -4,11 +4,6 @@ use Limenet\LaravelBaseline\Checks\Checks\BiomeIgnoresCiArtifactsCheck;
 use Limenet\LaravelBaseline\Enums\CheckResult;
 use Limenet\LaravelBaseline\Project\Profile;
 
-function biomeWithIncludes(array $includes): string
-{
-    return json_encode(['files' => ['includes' => $includes]], JSON_UNESCAPED_SLASHES);
-}
-
 it('biomeIgnoresCiArtifacts follows Biome\'s last-match-wins evaluation', function (array $includes, CheckResult $expected): void {
     $this->withTempBasePath(['biome.json' => biomeWithIncludes($includes)]);
 
