@@ -3,6 +3,13 @@
 All notable changes to `laravel-baseline` will be documented in this file.
 
 
+## [2.31.0](https://github.com/limenet/laravel-baseline/compare/v2.30.0...v2.31.0) (2026-12-30)
+
+### Features
+
+* **php:** add releaseItFormatsComposerJson check ([dcfd488](https://github.com/limenet/laravel-baseline/commit/dcfd488214de0064a874935c6f43cfdde17a7985))
+* **php:** add runsNpmCiLintHookInClaudeSettings check ([765359d](https://github.com/limenet/laravel-baseline/commit/765359d201edaa0e94d0c2a412120a0795742600))
+
 ## [2.30.0](https://github.com/limenet/laravel-baseline/compare/v2.29.0...v2.30.0) (2026-12-28)
 
 ### Features
