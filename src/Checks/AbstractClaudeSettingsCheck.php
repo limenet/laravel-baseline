@@ -2,6 +2,7 @@
 
 namespace Limenet\LaravelBaseline\Checks;
 
+use Limenet\LaravelBaseline\Enums\CheckResult;
 use Limenet\LaravelBaseline\Support\JsonFile;
 
 abstract class AbstractClaudeSettingsCheck extends AbstractFixableCheck
@@ -65,6 +66,44 @@ abstract class AbstractClaudeSettingsCheck extends AbstractFixableCheck
         }
 
         JsonFile::write($this->claudeSettingsFile(), $settings, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+    }
+
+    /**
+     * Require a Stop hook running exactly $command, appending it as its own
+     * group so that existing Stop hooks stay untouched.
+     */
+    protected function requireStopHook(string $command, bool $dry): CheckResult
+    {
+        $settings = $this->readClaudeSettings() ?? [];
+
+        /** @var list<array<string,mixed>> $stopGroups */
+        $stopGroups = $settings['hooks']['Stop'] ?? [];
+
+        foreach ($stopGroups as $group) {
+            foreach ($group['hooks'] ?? [] as $hook) {
+                if (($hook['command'] ?? null) === $command) {
+                    return CheckResult::PASS;
+                }
+            }
+        }
+
+        $this->addComment('Claude settings: add a Stop hook running "'.$command.'" to .claude/settings.json');
+
+        if ($dry) {
+            return CheckResult::FAIL;
+        }
+
+        $stopGroups[] = [
+            'matcher' => '',
+            'hooks' => [
+                ['type' => 'command', 'command' => $command],
+            ],
+        ];
+        $settings['hooks']['Stop'] = array_values($stopGroups);
+
+        $this->writeClaudeSettings($settings);
+
+        return CheckResult::PASS;
     }
 
     /**

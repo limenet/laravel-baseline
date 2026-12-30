@@ -1,0 +1,16 @@
+{
+    "check": "runsNpmCiLintHookInClaudeSettings",
+    "description": "fails when only the composer ci-lint command is hooked, and adds the npm one on fix",
+    "engines": [
+        "php"
+    ],
+    "profiles": [
+        "laravel",
+        "php",
+        "wordpress"
+    ],
+    "expect": "fail",
+    "fix": {
+        "expect": "pass"
+    }
+}

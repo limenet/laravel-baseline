@@ -173,6 +173,7 @@ Every check below also runs in Laravel projects unless marked standalone-only.
 | `reviewsComposerConflicts` | ✓ | ✓ | periodic, every 14 days; same `type` condition as `doesNotHaveObsoleteComposerConflicts`; recorded in `.baseline.json` |
 | `reviewsNpmOverrides` | ✓ | ✓ | identical (periodic, every 14 days); recorded in `.baseline.json` |
 | `runsCiLintHookInClaudeSettings` | ✓ | ✓ | identical |
+| `runsNpmCiLintHookInClaudeSettings` | ✓ | ✓ | identical |
 | `updatesDdevAddons` | ✓ | ✓ | identical |
 | `updatesDependencies` | ✓ | ✓ | identical (periodic, every 30 days); recorded in `.baseline.json` |
 | `uploadsSboms` | ✓ | ✓ | identical; `sbom:npm` only once there is a `package.json`, and a server job for the bedrock, sage and radicle deploys too |
@@ -249,7 +250,7 @@ State lives in `.baseline.json` at the project root (a JS project has no `config
 | `doesNotUseBothBaselineRunners` | mirrored: fails when `composer.json` requires `limenet/laravel-baseline`, since the Composer runner wins |
 | `allowsToolingInClaudeSettings` | requires only the shared allow entries, not the DDEV/artisan ones |
 | `deniesEnvReadsInClaudeSettings` | identical |
-| `runsCiLintHookInClaudeSettings` | hooks `npm run ci-lint` instead of `ddev composer run ci-lint` |
+| `runsCiLintHookInClaudeSettings` | hooks `npm run ci-lint` instead of `ddev composer run ci-lint`; the PHP runner requires the npm hook through `runsNpmCiLintHookInClaudeSettings` |
 | `updatesDependencies` | identical (periodic, every 30 days) |
 | `hasNpmScripts` | identical |
 | `hasCiJobs` | same GitLab CI templates, without the `php` job |
@@ -306,6 +307,7 @@ This package validates your Laravel installation against the following checks:
 - 🔧 **`allowsToolingInClaudeSettings()`** - Validates `.claude/settings.json` `permissions.allow` includes the DDEV dev-loop commands (`ddev composer run ci-lint`, `ddev composer test`, and safe artisan commands: `test`, `make:*`, `route:list`, `about`, `config:show`, `ide-helper`, `optimize:clear`, `cache:clear`, `config:clear`, `route:clear`, `view:clear`) so the dev loop runs without prompts *(merges the allow entries)*
 - 🔧 **`asksBeforeDestructiveDbCommandsInClaudeSettings()`** - Validates `.claude/settings.json` `permissions.ask` requires a confirmation before the artisan commands that destroy database contents (`migrate:fresh`, `migrate:refresh`, `migrate:reset`, `migrate:rollback`, `db:wipe`), covering both the `ddev artisan` and `php artisan` forms; `ask` rather than `deny` so the developer keeps an approval path *(merges the ask entries)*
 - 🔧 **`runsCiLintHookInClaudeSettings()`** - Validates `.claude/settings.json` has a `Stop` hook running `ddev composer run ci-lint` *(appends the hook)*
+- 🔧 **`runsNpmCiLintHookInClaudeSettings()`** - Validates `.claude/settings.json` has a `Stop` hook running `npm run ci-lint`, next to the composer one. Passes when `package.json` is missing or has no `ci-lint` script. *(appends the hook)*
 - 🔧 **`usesIdeHelpers()`** - Validates Laravel IDE Helper is configured: `post-update-cmd` runs `ide-helper:generate`, `ide-helper:models`, and `ide-helper:meta`, and `.gitignore` ignores the generated `_ide_helper.php`, `_ide_helper_models.php`, and `.phpstorm.meta.php` files *(partial: adds post-update scripts and gitignore entries if package installed)*
 - 🔧 **`gitignoresLspFiles()`** - Validates `.gitignore` ignores `storage/framework/lsp-*.php`, the per-editor files the Laravel language server writes into `storage/framework` *(appends the entry, creating `.gitignore` if missing)*
 - **`usesLaravelAdminer()`** - Warns if Laravel Adminer database UI is missing (optional), validates TFA confirmation and configuration when installed

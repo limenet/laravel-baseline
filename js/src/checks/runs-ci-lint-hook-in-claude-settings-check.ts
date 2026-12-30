@@ -6,8 +6,8 @@ export class RunsCiLintHookInClaudeSettingsCheck extends ClaudeSettingsCheck {
     static override readonly checkName = 'runsCiLintHookInClaudeSettings'
 
     fix(dry = false): CheckResult {
-        // The JS command, not the PHP runner's `ddev composer run ci-lint`.
-        const command = policy().string('claude.ciLintHookCommand.js')
+        // The npm command; `ddev composer run ci-lint` is the PHP runner's to require.
+        const command = policy().string('claude.ciLintHookCommand.shared')
 
         const settings = this.readSettings()
         const stopGroups = settings.hooks?.Stop ?? []

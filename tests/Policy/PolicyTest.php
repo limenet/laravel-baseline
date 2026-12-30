@@ -25,7 +25,7 @@ it('loads every key the checks depend on with the declared type', function (): v
     expect($policy->strings('claude.ask.laravel'))->not->toBeEmpty();
     expect($policy->strings('claude.deny.shared'))->not->toBeEmpty();
     expect($policy->string('claude.ciLintHookCommand.composer'))->toBeString();
-    expect($policy->string('claude.ciLintHookCommand.js'))->toBeString();
+    expect($policy->string('claude.ciLintHookCommand.shared'))->toBeString();
     expect($policy->string('trivy.configFile'))->toBeString();
     expect($policy->string('trivy.ignoreFile'))->toBeString();
     expect($policy->string('trivy.gitignoreEntry'))->toBeString();

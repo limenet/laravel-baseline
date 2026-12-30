@@ -275,10 +275,11 @@
                 "ciLintHookCommand": {
                     "type": "object",
                     "additionalProperties": false,
-                    "required": ["composer", "js"],
+                    "required": ["shared", "composer"],
+                    "description": "The commands a Claude Code Stop hook must run. `shared` is required of every JS project, and of a composer project whose package.json has a ci-lint script.",
                     "properties": {
-                        "composer": { "type": "string" },
-                        "js": { "type": "string" }
+                        "shared": { "type": "string" },
+                        "composer": { "type": "string" }
                     }
                 }
             }

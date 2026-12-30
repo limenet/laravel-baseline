@@ -98,8 +98,8 @@
             ]
         },
         "ciLintHookCommand": {
-            "composer": "ddev composer run ci-lint",
-            "js": "npm run ci-lint"
+            "shared": "npm run ci-lint",
+            "composer": "ddev composer run ci-lint"
         }
     },
     "ci": {
