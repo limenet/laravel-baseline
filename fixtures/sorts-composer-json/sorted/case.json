@@ -1,0 +1,13 @@
+{
+    "check": "sortsComposerJson",
+    "description": "passes when the top-level keys follow the policy order, unlisted ones last",
+    "engines": [
+        "php"
+    ],
+    "profiles": [
+        "laravel",
+        "php",
+        "wordpress"
+    ],
+    "expect": "pass"
+}

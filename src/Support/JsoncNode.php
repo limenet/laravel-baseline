@@ -21,6 +21,9 @@ final class JsoncNode
      * @param  int  $end  Offset just past the value's last byte.
      * @param  array<array-key, JsoncNode>  $children  Keyed by name for an object, a list for an array.
      * @param  mixed  $value  The decoded value of a scalar; null otherwise.
+     * @param  list<array{key: string, start: int, end: int}>  $members  An object's members in source order, from the
+     *                                                                   first byte of the key to the end of the value.
+     *                                                                   Unlike $children, it lists a repeated key twice.
      */
     public function __construct(
         public readonly string $kind,
@@ -28,6 +31,7 @@ final class JsoncNode
         public readonly int $end,
         public readonly array $children = [],
         public readonly mixed $value = null,
+        public readonly array $members = [],
     ) {}
 
     /**

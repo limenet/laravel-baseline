@@ -67,6 +67,10 @@ function policySchemaViolations(mixed $value, array $schema, array $root, string
             $errors[] = "{$at}: fewer than {$schema['minItems']} items";
         }
 
+        if (($schema['uniqueItems'] ?? false) === true && count(array_unique($value, SORT_REGULAR)) < count($value)) {
+            $errors[] = "{$at}: repeated items";
+        }
+
         foreach ($value as $i => $item) {
             if (isset($schema['items'])) {
                 array_push($errors, ...policySchemaViolations($item, $schema['items'], $root, "{$at}[{$i}]"));
@@ -94,7 +98,7 @@ function policyJsonFile(string $name): array
 it('only uses schema keywords the validator understands', function (): void {
     $supported = [
         '$schema', '$id', '$defs', '$ref', 'title', 'description', 'type', 'properties', 'required',
-        'additionalProperties', 'items', 'oneOf', 'pattern', 'minItems', 'minimum', 'minProperties',
+        'additionalProperties', 'items', 'oneOf', 'pattern', 'minItems', 'uniqueItems', 'minimum', 'minProperties',
     ];
 
     $keywords = [];
@@ -127,4 +131,12 @@ it('rejects a policy with an unknown engine key', function (): void {
     $policy['ciLint']['required']['php'] = ['phpstan'];
 
     expect(policySchemaViolations($policy, $schema, $schema))->toContain('$.ciLint.required: unexpected key php');
+});
+
+it('rejects a policy that lists a manifest key twice', function (): void {
+    $schema = policyJsonFile('policy.schema.json');
+    $policy = policyJsonFile('policy.json');
+    $policy['manifestKeyOrder']['composerJson'][] = 'name';
+
+    expect(policySchemaViolations($policy, $schema, $schema))->toBe(['$.manifestKeyOrder.composerJson: repeated items']);
 });

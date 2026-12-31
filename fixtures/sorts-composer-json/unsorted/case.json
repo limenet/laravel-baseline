@@ -1,0 +1,19 @@
+{
+    "check": "sortsComposerJson",
+    "description": "fails on unsorted top-level keys, and moves the entries without touching their contents on fix",
+    "engines": [
+        "php"
+    ],
+    "profiles": [
+        "laravel",
+        "php",
+        "wordpress"
+    ],
+    "expect": "fail",
+    "fix": {
+        "expect": "pass",
+        "files": {
+            "composer.json": "{\n    \"$schema\": \"https://getcomposer.org/schema.json\",\n    \"name\": \"limenet/example\",\n    \"version\": \"1.2.3\",\n    \"type\": \"project\",\n    \"require\": {\n        \"php\": \"^8.4\",\n        \"ext-json\": \"*\"\n    },\n    \"require-dev\": {},\n    \"autoload\": { \"psr-4\": { \"App\\\\\": \"app/\" } },\n    \"scripts\": {\n        \"test\": [\"pest\", \"phpstan\"],\n        \"ci-lint\": \"pint\"\n    },\n    \"extra\": {\n        \"note\": \"a \\\"quoted\\\" {brace}, ünïcode / slash\"\n    },\n    \"config\": { \"sort-packages\": true },\n    \"prefer-stable\": true,\n    \"alpha\": null,\n    \"zeta\": [],\n    \"_comment\": \"last\"\n}\n"
+        }
+    }
+}

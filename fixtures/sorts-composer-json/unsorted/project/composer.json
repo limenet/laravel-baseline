@@ -1,0 +1,24 @@
+{
+    "_comment": "last",
+    "zeta": [],
+    "name": "limenet/example",
+    "config": { "sort-packages": true },
+    "scripts": {
+        "test": ["pest", "phpstan"],
+        "ci-lint": "pint"
+    },
+    "require": {
+        "php": "^8.4",
+        "ext-json": "*"
+    },
+    "type": "project",
+    "prefer-stable": true,
+    "extra": {
+        "note": "a \"quoted\" {brace}, ünïcode / slash"
+    },
+    "autoload": { "psr-4": { "App\\": "app/" } },
+    "alpha": null,
+    "require-dev": {},
+    "version": "1.2.3",
+    "$schema": "https://getcomposer.org/schema.json"
+}

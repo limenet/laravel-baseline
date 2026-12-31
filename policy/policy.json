@@ -221,6 +221,38 @@
     "npmScripts": {
         "required": ["ci-lint", "production"]
     },
+    "manifestKeyOrder": {
+        "composerJson": [
+            "$schema",
+            "name",
+            "version",
+            "type",
+            "description",
+            "keywords",
+            "homepage",
+            "license",
+            "authors",
+            "support",
+            "funding",
+            "repositories",
+            "require",
+            "require-dev",
+            "conflict",
+            "replace",
+            "provide",
+            "suggest",
+            "bin",
+            "autoload",
+            "autoload-dev",
+            "scripts",
+            "scripts-descriptions",
+            "scripts-aliases",
+            "extra",
+            "config",
+            "minimum-stability",
+            "prefer-stable"
+        ]
+    },
     "periodic": {
         "defaultIntervalDays": 30
     },

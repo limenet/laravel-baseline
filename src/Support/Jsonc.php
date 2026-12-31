@@ -48,6 +48,7 @@ final class Jsonc
     {
         $start = $this->pos++;
         $children = [];
+        $members = [];
 
         while (true) {
             $this->skip();
@@ -56,11 +57,13 @@ final class Jsonc
                 break;
             }
 
-            $key = $this->string()->value;
+            $keyNode = $this->string();
+            $key = is_string($keyNode->value) ? $keyNode->value : '';
             $this->skip();
             $this->expect(':');
             $this->skip();
-            $children[is_string($key) ? $key : ''] = $this->value();
+            $children[$key] = $this->value();
+            $members[] = ['key' => $key, 'start' => $keyNode->start, 'end' => $children[$key]->end];
 
             if (!$this->separator('}')) {
                 break;
@@ -69,7 +72,7 @@ final class Jsonc
 
         $this->expect('}');
 
-        return new JsoncNode(JsoncNode::OBJECT, $start, $this->pos, $children);
+        return new JsoncNode(JsoncNode::OBJECT, $start, $this->pos, $children, members: $members);
     }
 
     private function array(): JsoncNode

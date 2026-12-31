@@ -53,3 +53,12 @@ it('returns null for invalid input', function (string $source): void {
 it('answers get() only on objects', function (): void {
     expect(Jsonc::parse('[1]')?->get('0'))->toBeNull();
 });
+
+it('lists the members of an object with their offsets, repeated keys included', function (): void {
+    $source = '{ "a": [1], "b": 2, "a": 3 }';
+    $members = Jsonc::parse($source)?->members ?? [];
+
+    expect(array_column($members, 'key'))->toBe(['a', 'b', 'a'])
+        ->and(array_map(fn (array $member): string => substr($source, $member['start'], $member['end'] - $member['start']), $members))
+        ->toBe(['"a": [1]', '"b": 2', '"a": 3']);
+});

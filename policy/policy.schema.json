@@ -19,6 +19,7 @@
         "sbom",
         "baseline",
         "npmScripts",
+        "manifestKeyOrder",
         "periodic",
         "composerConflicts",
         "wordpress",
@@ -533,6 +534,21 @@
                     "type": "array",
                     "items": { "type": "string" },
                     "description": "npm scripts every project must define."
+                }
+            }
+        },
+        "manifestKeyOrder": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["composerJson"],
+            "description": "Order of the top-level keys of a manifest. Keys not listed follow alphabetically, those starting with an underscore last.",
+            "properties": {
+                "composerJson": {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "description": "The order of Laravel's skeleton, extended (sortsComposerJson)."
                 }
             }
         },
