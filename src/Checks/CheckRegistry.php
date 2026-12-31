@@ -88,6 +88,7 @@ use Limenet\LaravelBaseline\Checks\Checks\RunsBoostUpdateCheck;
 use Limenet\LaravelBaseline\Checks\Checks\RunsCiLintHookInClaudeSettingsCheck;
 use Limenet\LaravelBaseline\Checks\Checks\RunsNpmCiLintHookInClaudeSettingsCheck;
 use Limenet\LaravelBaseline\Checks\Checks\SortsComposerJsonCheck;
+use Limenet\LaravelBaseline\Checks\Checks\SortsPackageJsonCheck;
 use Limenet\LaravelBaseline\Checks\Checks\UpdatesDdevAddonsCheck;
 use Limenet\LaravelBaseline\Checks\Checks\UpdatesDependenciesCheck;
 use Limenet\LaravelBaseline\Checks\Checks\UploadsSbomsCheck;
@@ -216,6 +217,7 @@ class CheckRegistry
         RunsCiLintHookInClaudeSettingsCheck::class,
         RunsNpmCiLintHookInClaudeSettingsCheck::class,
         SortsComposerJsonCheck::class,
+        SortsPackageJsonCheck::class,
         UpdatesDdevAddonsCheck::class,
         UpdatesDependenciesCheck::class,
         UploadsSbomsCheck::class,

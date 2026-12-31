@@ -1,0 +1,25 @@
+{
+  "$schema": "https://www.schemastore.org/package.json",
+  "name": "example",
+  "version": "1.2.3",
+  "private": true,
+  "type": "module",
+  "files": ["dist", "policy"],
+  "scripts": {
+    "production": "vite build",
+    "ci-lint": "biome ci"
+  },
+  "browserslist": ["defaults"],
+  "overrides": {},
+  "dependencies": {},
+  "devDependencies": {
+    "vite": "^8.0.0",
+    "@biomejs/biome": "^2.6.12"
+  },
+  "engines": { "npm": "^12", "node": ">=24" },
+  "allowScripts": {
+    "note": "a \"quoted\" {brace}, ünïcode / slash"
+  },
+  "release-it": {},
+  "_comment": "last"
+}

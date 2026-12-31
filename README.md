@@ -176,6 +176,7 @@ Every check below also runs in Laravel projects unless marked standalone-only.
 | `runsCiLintHookInClaudeSettings` | ✓ | ✓ | identical |
 | `runsNpmCiLintHookInClaudeSettings` | ✓ | ✓ | identical |
 | `sortsComposerJson` | ✓ | ✓ | identical |
+| `sortsPackageJson` | ✓ | ✓ | identical |
 | `updatesDdevAddons` | ✓ | ✓ | identical |
 | `updatesDependencies` | ✓ | ✓ | identical (periodic, every 30 days); recorded in `.baseline.json` |
 | `uploadsSboms` | ✓ | ✓ | identical; `sbom:npm` only once there is a `package.json`, and a server job for the bedrock, sage and radicle deploys too |
@@ -255,6 +256,7 @@ State lives in `.baseline.json` at the project root (a JS project has no `config
 | `runsCiLintHookInClaudeSettings` | hooks `npm run ci-lint` instead of `ddev composer run ci-lint`; the PHP runner requires the npm hook through `runsNpmCiLintHookInClaudeSettings` |
 | `updatesDependencies` | identical (periodic, every 30 days) |
 | `hasNpmScripts` | identical |
+| `sortsPackageJson` | identical |
 | `hasCiJobs` | same GitLab CI templates, without the `php` job |
 | `hasTrivyConfig` | identical, canonical config included: its `vendor/**`, `storage/logs/` and `.ddev/` skips are inert in a JS project |
 | `ciSetsNodeVersion` | **npm-only**: the Laravel runner does not register it |
@@ -391,6 +393,7 @@ class.
 - 🔧 **`usesReleaseIt()`** - Validates automated release management *(partial: creates/fixes .release-it.json and adds release npm script if packages installed)*
 - 🔧 **`wordpressThemeVersionMatchesComposer()`** - Validates the `Version:` header in `style.css` matches `composer.json`'s `version`, which `@release-it/bumper` keeps current *(wordpress profile, themes only; rewrites the header from composer.json, or seeds composer.json's `version` from the theme when it has none)*
 - 🔧 **`sortsComposerJson()`** - Validates the top-level keys of `composer.json` follow one order: that of Laravel's skeleton, extended (`manifestKeyOrder.composerJson` in `policy/policy.json`). Keys the policy does not list go last, alphabetically. Nested keys are left alone, because their order is part of `composer.lock`'s content hash *(moves the top-level entries, leaving their formatting as it is)*
+- 🔧 **`sortsPackageJson()`** - Validates the top-level keys of `package.json` follow the order of sort-package-json, which is also the one Biome's `useSortedPackageJson` assist applies (`manifestKeyOrder.packageJson` in `policy/policy.json`). Keys the policy does not list go last, alphabetically. Nested keys are left alone *(moves the top-level entries, leaving their formatting as it is)*
 - **`hasNpmScripts()`** - Validates required npm build scripts
 - 🔧 **`biomeFixesInCiLint()`** - Validates that the `ci-lint` npm script of a project using Biome fixes locally and only reports in CI: `if [ "$CI" = true ]; then biome ci; else biome check --write; fi`, with paths or other steps around it as needed. `biome ci` alone never fixes anything, and `biome check --write` alone fixes CI's own checkout, so the job passes on unformatted code. Passes when `@biomejs/biome` is not in `package.json`. *(rewrites a plain `biome ci` or `biome check [--write]` step in place, keeping its paths and the other steps; a step with other options, or one that reaches Biome through another npm script, is only reported)*
 - 🔧 **`biomeIgnoresCiArtifacts()`** - Validates that `biome.json`, when the project has one, keeps Biome away from the files a CI runner leaves in the project root — `metadata.json`, which the GitLab runner extracts with the cache key whenever it restores a cache. Evaluates `files.includes` the way Biome does (in order, last match wins, no `includes` meaning every file), so an allowlist that never reaches the root passes. *(appends `"!metadata.json"` to the end of `files.includes` as a targeted text edit; a config without `files.includes` is only reported)*

@@ -1,0 +1,20 @@
+{
+    "check": "sortsPackageJson",
+    "description": "fails on unsorted top-level keys, and moves the entries without touching their contents on fix",
+    "engines": [
+        "php",
+        "js"
+    ],
+    "profiles": [
+        "laravel",
+        "php",
+        "wordpress"
+    ],
+    "expect": "fail",
+    "fix": {
+        "expect": "pass",
+        "files": {
+            "package.json": "{\n  \"$schema\": \"https://www.schemastore.org/package.json\",\n  \"name\": \"example\",\n  \"version\": \"1.2.3\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"files\": [\"dist\", \"policy\"],\n  \"scripts\": {\n    \"production\": \"vite build\",\n    \"ci-lint\": \"biome ci\"\n  },\n  \"browserslist\": [\"defaults\"],\n  \"overrides\": {},\n  \"dependencies\": {},\n  \"devDependencies\": {\n    \"vite\": \"^8.0.0\",\n    \"@biomejs/biome\": \"^2.6.12\"\n  },\n  \"engines\": { \"npm\": \"^12\", \"node\": \">=24\" },\n  \"allowScripts\": {\n    \"note\": \"a \\\"quoted\\\" {brace}, ünïcode / slash\"\n  },\n  \"release-it\": {},\n  \"_comment\": \"last\"\n}\n"
+        }
+    }
+}

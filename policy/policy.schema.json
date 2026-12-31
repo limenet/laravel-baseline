@@ -540,7 +540,7 @@
         "manifestKeyOrder": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["composerJson"],
+            "required": ["composerJson", "packageJson"],
             "description": "Order of the top-level keys of a manifest. Keys not listed follow alphabetically, those starting with an underscore last.",
             "properties": {
                 "composerJson": {
@@ -549,6 +549,13 @@
                     "minItems": 1,
                     "uniqueItems": true,
                     "description": "The order of Laravel's skeleton, extended (sortsComposerJson)."
+                },
+                "packageJson": {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "description": "The order Biome's useSortedPackageJson assist applies, which follows sort-package-json, so the two never disagree (sortsPackageJson)."
                 }
             }
         },
