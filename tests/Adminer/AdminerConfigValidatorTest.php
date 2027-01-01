@@ -12,9 +12,10 @@ it('returns error when config file cannot be read', function (): void {
     $errors = $validator->validate(
         base_path('config/adminer.php'),
         base_path('app/Http/Kernel.php'),
+        'Limenet\LaravelAdminer\ServiceProvider',
     );
 
-    expect($errors)->toContain('Adminer configuration missing: Create config/adminer.php by running "ddev artisan vendor:publish --provider=\"Onecentlin\\Adminer\\ServiceProvider\""');
+    expect($errors)->toContain('Adminer configuration missing: Create config/adminer.php by running "ddev artisan vendor:publish --provider=\"Limenet\\LaravelAdminer\\ServiceProvider\""');
 });
 
 it('returns error when config is empty/unparsable', function (): void {
@@ -28,6 +29,7 @@ it('returns error when config is empty/unparsable', function (): void {
     $errors = $validator->validate(
         base_path('config/adminer.php'),
         base_path('app/Http/Kernel.php'),
+        'Limenet\LaravelAdminer\ServiceProvider',
     );
 
     expect($errors)->toContain('Adminer configuration invalid: Unable to parse config/adminer.php');
@@ -50,6 +52,7 @@ PHP;
     $errors = $validator->validate(
         base_path('config/adminer.php'),
         base_path('app/Http/Kernel.php'),
+        'Limenet\LaravelAdminer\ServiceProvider',
     );
 
     expect($errors)->toContain('HTTP Kernel missing: app/Http/Kernel.php not found');
@@ -82,6 +85,7 @@ PHP;
     $errors = $validator->validate(
         base_path('config/adminer.php'),
         base_path('app/Http/Kernel.php'),
+        'Limenet\LaravelAdminer\ServiceProvider',
     );
 
     expect($errors)->toContain('HTTP Kernel invalid: Unable to parse $middlewareGroups from app/Http/Kernel.php');
@@ -105,6 +109,7 @@ PHP;
     $errors = $validator->validate(
         base_path('config/adminer.php'),
         base_path('app/Http/Kernel.php'),
+        'Limenet\LaravelAdminer\ServiceProvider',
     );
 
     // Kernel parse error should yield null from the visitor, triggering the "invalid" error
@@ -140,6 +145,7 @@ PHP;
     $errors = $validator->validate(
         base_path('config/adminer.php'),
         base_path('app/Http/Kernel.php'),
+        'Limenet\LaravelAdminer\ServiceProvider',
     );
 
     expect($errors)->toContain('Invalid middleware group in app/Http/Kernel.php: "adminer" group must be an array');
@@ -176,6 +182,7 @@ PHP;
     $errors = $validator->validate(
         base_path('config/adminer.php'),
         base_path('app/Http/Kernel.php'),
+        'Limenet\LaravelAdminer\ServiceProvider',
     );
 
     expect($errors)->toBe([]);

@@ -294,3 +294,57 @@ PHP;
     $check = makeCheck(UsesLaravelAdminerCheck::class);
     expect($check->check())->toBe(CheckResult::PASS);
 });
+
+it('usesLaravelAdminer holds the maintained fork to the TFA package', function (): void {
+    bindFakeComposer([
+        'limenet/laravel-adminer' => true,
+        'wnx/laravel-tfa-confirmation' => false,
+    ]);
+    $this->withTempBasePath(['composer.json' => json_encode(['name' => 'tmp'])]);
+
+    [$check, $collector] = makeCheckWithCollector(UsesLaravelAdminerCheck::class);
+    expect($check->check())->toBe(CheckResult::FAIL);
+    expect($collector->all())->toContain('Missing package: Install wnx/laravel-tfa-confirmation via "composer require wnx/laravel-tfa-confirmation"');
+});
+
+it('usesLaravelAdminer names the provider of the maintained fork when its config is missing', function (): void {
+    bindFakeComposer([
+        'limenet/laravel-adminer' => true,
+        'wnx/laravel-tfa-confirmation' => true,
+    ]);
+    $this->withTempBasePath(['composer.json' => json_encode(['name' => 'tmp'])]);
+
+    [$check, $collector] = makeCheckWithCollector(UsesLaravelAdminerCheck::class);
+    expect($check->check())->toBe(CheckResult::FAIL);
+    expect($collector->all())->toContain('Adminer configuration missing: Create config/adminer.php by running "ddev artisan vendor:publish --provider=\"Limenet\\LaravelAdminer\\ServiceProvider\""');
+});
+
+it('usesLaravelAdminer passes with the maintained fork and a valid configuration', function (): void {
+    bindFakeComposer([
+        'limenet/laravel-adminer' => true,
+        'wnx/laravel-tfa-confirmation' => true,
+    ]);
+
+    $kernel = <<<'PHP'
+<?php
+
+namespace App\Http;
+
+class Kernel
+{
+    protected $middlewareGroups = [
+        'adminer' => [
+            \Wnx\TfaConfirmation\Http\Middleware\RequireTwoFactorAuthenticationConfirmation::class,
+        ],
+    ];
+}
+PHP;
+
+    $this->withTempBasePath([
+        'composer.json' => json_encode(['name' => 'tmp']),
+        'config/adminer.php' => "<?php\nreturn ['middleware' => 'adminer'];",
+        'app/Http/Kernel.php' => $kernel,
+    ]);
+
+    expect(makeCheck(UsesLaravelAdminerCheck::class)->check())->toBe(CheckResult::PASS);
+});

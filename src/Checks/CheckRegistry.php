@@ -38,6 +38,7 @@ use Limenet\LaravelBaseline\Checks\Checks\DoesNotUseDeprecatedRectorPreparedSets
 use Limenet\LaravelBaseline\Checks\Checks\DoesNotUseGreaterThanOrEqualConstraintsCheck;
 use Limenet\LaravelBaseline\Checks\Checks\DoesNotUseHorizonWatcherCheck;
 use Limenet\LaravelBaseline\Checks\Checks\DoesNotUseIgnitionCheck;
+use Limenet\LaravelBaseline\Checks\Checks\DoesNotUseOnecentlinLaravelAdminerCheck;
 use Limenet\LaravelBaseline\Checks\Checks\DoesNotUsePhpCsFixerCheck;
 use Limenet\LaravelBaseline\Checks\Checks\DoesNotUsePhpInsightsCheck;
 use Limenet\LaravelBaseline\Checks\Checks\DoesNotUseRectorSetProvidersCheck;
@@ -167,6 +168,7 @@ class CheckRegistry
         DoesNotUseGreaterThanOrEqualConstraintsCheck::class,
         DoesNotUseHorizonWatcherCheck::class,
         DoesNotUseIgnitionCheck::class,
+        DoesNotUseOnecentlinLaravelAdminerCheck::class,
         DoesNotUsePhpCsFixerCheck::class,
         DoesNotUsePhpInsightsCheck::class,
         DoesNotUseRectorSetProvidersCheck::class,

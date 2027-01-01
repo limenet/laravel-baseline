@@ -20,13 +20,14 @@ class AdminerConfigValidator
     /**
      * Validate the adminer configuration and kernel middleware.
      *
+     * @param  string  $serviceProvider  Provider of the installed package, which publishes the config
      * @return list<string> List of validation errors
      */
-    public function validate(string $adminerConfigPath, string $kernelPath): array
+    public function validate(string $adminerConfigPath, string $kernelPath, string $serviceProvider): array
     {
         $this->errors = [];
 
-        $this->validateAdminerConfig($adminerConfigPath);
+        $this->validateAdminerConfig($adminerConfigPath, $serviceProvider);
         $this->validateKernelMiddleware($kernelPath);
 
         return $this->errors;
@@ -35,10 +36,10 @@ class AdminerConfigValidator
     /**
      * Validate the adminer config file.
      */
-    private function validateAdminerConfig(string $configPath): void
+    private function validateAdminerConfig(string $configPath, string $serviceProvider): void
     {
         if (!file_exists($configPath)) {
-            $this->errors[] = 'Adminer configuration missing: Create config/adminer.php by running "ddev artisan vendor:publish --provider=\"Onecentlin\\Adminer\\ServiceProvider\""';
+            $this->errors[] = 'Adminer configuration missing: Create config/adminer.php by running "ddev artisan vendor:publish --provider=\"'.$serviceProvider.'\""';
 
             return;
         }
