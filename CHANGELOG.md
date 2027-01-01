@@ -3,6 +3,15 @@
 All notable changes to `laravel-baseline` will be documented in this file.
 
 
+## [2.32.0](https://github.com/limenet/laravel-baseline/compare/v2.31.0...v2.32.0) (2027-01-01)
+
+### Features
+
+* add sortsPackageJson check ([08c545b](https://github.com/limenet/laravel-baseline/commit/08c545bf71fc1c43c2e7b5977cf222dbd47ead0c))
+* **php:** add doesNotUseOnecentlinLaravelAdminer check ([e6df532](https://github.com/limenet/laravel-baseline/commit/e6df5321f7b3e48d8424987fe1445c0f26e42d6d))
+* **php:** add sortsComposerJson check ([0ad5303](https://github.com/limenet/laravel-baseline/commit/0ad5303e80cdc25659893f276499ebdc882ac5e8))
+* **skill:** keep the machine awake during a release and stop DDEV afterwards ([9bf26bd](https://github.com/limenet/laravel-baseline/commit/9bf26bdc76559e482b2df0bca7602173a4aaa645))
+
 ## [2.31.0](https://github.com/limenet/laravel-baseline/compare/v2.30.0...v2.31.0) (2026-12-30)
 
 ### Features
