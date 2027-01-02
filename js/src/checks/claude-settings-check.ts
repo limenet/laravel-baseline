@@ -26,6 +26,34 @@ export abstract class ClaudeSettingsCheck extends FixableCheck {
     }
 
     /**
+     * Require a hook on `event` running exactly `command`, appending it as its
+     * own group so that existing hooks stay untouched.
+     */
+    protected requireHook(event: string, command: string, dry: boolean): CheckResult {
+        const settings = this.readSettings()
+        const groups = settings.hooks?.[event] ?? []
+
+        if (groups.some((group) => (group.hooks ?? []).some((hook) => hook.command === command))) {
+            return 'pass'
+        }
+
+        this.comment(`Claude settings: add a ${event} hook running "${command}" to .claude/settings.json`)
+
+        if (dry) {
+            return 'fail'
+        }
+
+        settings.hooks = {
+            ...settings.hooks,
+            [event]: [...groups, { matcher: '', hooks: [{ type: 'command', command }] }],
+        }
+
+        this.writeSettings(settings)
+
+        return 'pass'
+    }
+
+    /**
      * The permissions.allow / permissions.deny checks are the same shape: diff a
      * required list against what is there, comment on each gap, then append.
      */

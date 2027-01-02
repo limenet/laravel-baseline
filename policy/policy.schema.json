@@ -230,7 +230,7 @@
         "claude": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["allow", "deny", "ask", "ciLintHookCommand"],
+            "required": ["allow", "deny", "ask", "ciLintHookCommand", "zshOptionsHookCommand"],
             "properties": {
                 "allow": {
                     "type": "object",
@@ -286,6 +286,15 @@
                     "properties": {
                         "shared": { "type": "string" },
                         "composer": { "type": "string" }
+                    }
+                },
+                "zshOptionsHookCommand": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["shared"],
+                    "description": "The command a Claude Code SessionStart hook must run so that zsh treats unmatched globs and unquoted variables the way bash does. It appends to $CLAUDE_ENV_FILE, which Claude Code runs before every Bash command; the line it writes does nothing in bash.",
+                    "properties": {
+                        "shared": { "type": "string" }
                     }
                 }
             }

@@ -81,6 +81,7 @@ use Limenet\LaravelBaseline\Checks\Checks\PhpstanParsesModelCastsMethodCheck;
 use Limenet\LaravelBaseline\Checks\Checks\PhpVersionMatchesCiCheck;
 use Limenet\LaravelBaseline\Checks\Checks\PhpVersionMatchesDdevCheck;
 use Limenet\LaravelBaseline\Checks\Checks\RectorCoversAllPhpFilesCheck;
+use Limenet\LaravelBaseline\Checks\Checks\RelaxesZshOptionsInClaudeSettingsCheck;
 use Limenet\LaravelBaseline\Checks\Checks\ReleaseItBumpsWordpressThemeVersionCheck;
 use Limenet\LaravelBaseline\Checks\Checks\ReleaseItFormatsComposerJsonCheck;
 use Limenet\LaravelBaseline\Checks\Checks\ReviewsComposerConflictsCheck;
@@ -211,6 +212,7 @@ class CheckRegistry
         PhpVersionMatchesCiCheck::class,
         PhpVersionMatchesDdevCheck::class,
         RectorCoversAllPhpFilesCheck::class,
+        RelaxesZshOptionsInClaudeSettingsCheck::class,
         ReleaseItBumpsWordpressThemeVersionCheck::class,
         ReleaseItFormatsComposerJsonCheck::class,
         ReviewsComposerConflictsCheck::class,

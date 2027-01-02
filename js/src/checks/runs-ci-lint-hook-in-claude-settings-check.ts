@@ -7,32 +7,6 @@ export class RunsCiLintHookInClaudeSettingsCheck extends ClaudeSettingsCheck {
 
     fix(dry = false): CheckResult {
         // The npm command; `ddev composer run ci-lint` is the PHP runner's to require.
-        const command = policy().string('claude.ciLintHookCommand.shared')
-
-        const settings = this.readSettings()
-        const stopGroups = settings.hooks?.Stop ?? []
-
-        const present = stopGroups.some((group) =>
-            (group.hooks ?? []).some((hook) => hook.command === command),
-        )
-
-        if (present) {
-            return 'pass'
-        }
-
-        this.comment(`Claude settings: add a Stop hook running "${command}" to .claude/settings.json`)
-
-        if (dry) {
-            return 'fail'
-        }
-
-        settings.hooks = {
-            ...settings.hooks,
-            Stop: [...stopGroups, { matcher: '', hooks: [{ type: 'command', command }] }],
-        }
-
-        this.writeSettings(settings)
-
-        return 'pass'
+        return this.requireHook('Stop', policy().string('claude.ciLintHookCommand.shared'), dry)
     }
 }

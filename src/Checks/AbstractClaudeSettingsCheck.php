@@ -68,18 +68,23 @@ abstract class AbstractClaudeSettingsCheck extends AbstractFixableCheck
         JsonFile::write($this->claudeSettingsFile(), $settings, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
     }
 
-    /**
-     * Require a Stop hook running exactly $command, appending it as its own
-     * group so that existing Stop hooks stay untouched.
-     */
     protected function requireStopHook(string $command, bool $dry): CheckResult
+    {
+        return $this->requireHook('Stop', $command, $dry);
+    }
+
+    /**
+     * Require a hook on $event running exactly $command, appending it as its own
+     * group so that existing hooks stay untouched.
+     */
+    protected function requireHook(string $event, string $command, bool $dry): CheckResult
     {
         $settings = $this->readClaudeSettings() ?? [];
 
-        /** @var list<array<string,mixed>> $stopGroups */
-        $stopGroups = $settings['hooks']['Stop'] ?? [];
+        /** @var list<array<string,mixed>> $groups */
+        $groups = $settings['hooks'][$event] ?? [];
 
-        foreach ($stopGroups as $group) {
+        foreach ($groups as $group) {
             foreach ($group['hooks'] ?? [] as $hook) {
                 if (($hook['command'] ?? null) === $command) {
                     return CheckResult::PASS;
@@ -87,19 +92,19 @@ abstract class AbstractClaudeSettingsCheck extends AbstractFixableCheck
             }
         }
 
-        $this->addComment('Claude settings: add a Stop hook running "'.$command.'" to .claude/settings.json');
+        $this->addComment('Claude settings: add a '.$event.' hook running "'.$command.'" to .claude/settings.json');
 
         if ($dry) {
             return CheckResult::FAIL;
         }
 
-        $stopGroups[] = [
+        $groups[] = [
             'matcher' => '',
             'hooks' => [
                 ['type' => 'command', 'command' => $command],
             ],
         ];
-        $settings['hooks']['Stop'] = array_values($stopGroups);
+        $settings['hooks'][$event] = array_values($groups);
 
         $this->writeClaudeSettings($settings);
 

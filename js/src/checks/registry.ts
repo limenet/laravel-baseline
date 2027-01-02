@@ -20,6 +20,7 @@ import { HasNpmScriptsCheck } from './has-npm-scripts-check.js'
 import { HasTrivyConfigCheck } from './has-trivy-config-check.js'
 import { IsCiLintCompleteCheck } from './is-ci-lint-complete-check.js'
 import { NodeVersionCheck } from './node-version-check.js'
+import { RelaxesZshOptionsInClaudeSettingsCheck } from './relaxes-zsh-options-in-claude-settings-check.js'
 import { ReviewsNpmOverridesCheck } from './reviews-npm-overrides-check.js'
 import { RunsCiLintHookInClaudeSettingsCheck } from './runs-ci-lint-hook-in-claude-settings-check.js'
 import { SortsPackageJsonCheck } from './sorts-package-json-check.js'
@@ -67,6 +68,7 @@ function checks(): CheckConstructor[] {
         HasTrivyConfigCheck,
         IsCiLintCompleteCheck,
         NodeVersionCheck,
+        RelaxesZshOptionsInClaudeSettingsCheck,
         ReviewsNpmOverridesCheck,
         RunsCiLintHookInClaudeSettingsCheck,
         SortsPackageJsonCheck,

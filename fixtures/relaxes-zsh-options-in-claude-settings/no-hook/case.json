@@ -1,0 +1,32 @@
+{
+    "check": "relaxesZshOptionsInClaudeSettings",
+    "description": "fails when no SessionStart hook relaxes the zsh options, and adds one on fix",
+    "engines": [
+        "php",
+        "js"
+    ],
+    "profiles": [
+        "laravel",
+        "php",
+        "wordpress"
+    ],
+    "expect": "fail",
+    "fix": {
+        "expect": "pass",
+        "json": {
+            ".claude/settings.json": {
+                "hooks.SessionStart": [
+                    {
+                        "matcher": "",
+                        "hooks": [
+                            {
+                                "type": "command",
+                                "command": "echo '[ -z \"$ZSH_VERSION\" ] || setopt nonomatch shwordsplit' >> \"$CLAUDE_ENV_FILE\""
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    }
+}

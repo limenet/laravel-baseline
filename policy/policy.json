@@ -101,6 +101,9 @@
         "ciLintHookCommand": {
             "shared": "npm run ci-lint",
             "composer": "ddev composer run ci-lint"
+        },
+        "zshOptionsHookCommand": {
+            "shared": "echo '[ -z \"$ZSH_VERSION\" ] || setopt nonomatch shwordsplit' >> \"$CLAUDE_ENV_FILE\""
         }
     },
     "ci": {
